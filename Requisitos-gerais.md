@@ -19,4 +19,7 @@ Requisitos gerais do servidor (máquina virtual) e dos serviços
 
 ## Linguagens, ferramentas e frameworks ##
 
-* PHP v 7.0: manual via apt-get
+* Linguagens: PHP v 7.0+; Python v3.5+; NodeJS v4.6+ LTS; 
+* Libs gerais: XML-DOM e XSLT: [Libxml2](https://en.wikipedia.org/wiki/Libxml2)
+* ...
+
