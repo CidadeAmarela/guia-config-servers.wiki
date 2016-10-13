@@ -13,9 +13,10 @@ Requisitos gerais do servidor (máquina virtual) e dos serviços
  * mail transfer agent (MTA): **PostFix** 
  * POP3 e IMAP server: [Dovecot](https://en.wikipedia.org/wiki/Dovecot_(software)) ou [DBMail](http://www.dbmail.eu/)
 
-
 * *Database server*: 
   * PostgreSQL v 9.6+ (principal)
   * MySQL v5.7+ (quando requerido)
+
+## Linguagens, ferramentas e frameworks ##
 
 * PHP v 7.0: manual via apt-get
