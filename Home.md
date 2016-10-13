@@ -1,6 +1,6 @@
 **WIKI DAS ESPECIFICAÇÕES**
 
-* [[Dados do servidor]]
+* [[Perfil geral do servidor]]
 
 * Configuração e instalação dos serviços
 
