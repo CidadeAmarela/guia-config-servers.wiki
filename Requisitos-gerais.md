@@ -17,9 +17,9 @@ Requisitos gerais do servidor (máquina virtual) e dos serviços
   * PostgreSQL v 9.6+ (principal)
   * MySQL v5.7+ (quando requerido)
 
-## Linguagens, ferramentas e frameworks ##
+## Linguagens e frameworks ##
 
-* Linguagens: PHP v 7.0+; Python v3.5+; NodeJS v4.6+ LTS; 
+* Linguagens (terminal e módulo Apache): PHP v 7.0+; Python v3.5+; NodeJS v4.6+ LTS.
 * Libs gerais: XML-DOM e XSLT: [Libxml2](https://en.wikipedia.org/wiki/Libxml2)
 * ...
 
