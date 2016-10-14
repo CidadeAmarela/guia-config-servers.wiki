@@ -34,4 +34,4 @@ Referências:
 
 # Preparo dos domínios #
 
-Cada domínio de [networking/domains](https://cloud.digitalocean.com/networking/domains)
+Cada domínio de [networking/domains](https://cloud.digitalocean.com/networking/domains) ...  trocar o IP do "A"...
