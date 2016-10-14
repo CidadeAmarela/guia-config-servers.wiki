@@ -20,6 +20,10 @@ O administrador não deve estabelecer conexões em ambientes impróprios. Consid
 
 Além da obrigação de uso dos sistemas acima, cada administrador deve documentar para o Conselho a máquina, os locais de uso, fornecedor de banda internet, e preencher planilha cidAmarela-HostAdmin com horários e IPs em que esteve conectado. 
 
+# Preparo das autenticações #
+* ...
+* https://www.digitalocean.com/company/blog/introducing-two-factor-authentication/
+* ...
 
 # Preparo da VM #
  1. No ambiente Digital Ocean, depois do login, navegar para [Droplets](https://cloud.digitalocean.com/droplets). 
