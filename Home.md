@@ -1,15 +1,12 @@
 **WIKI DAS ESPECIFICAÇÕES**
 
-* [[Perfil geral do servidor]]
+* [[Requisitos gerais]]
 
-* Configuração e instalação dos serviços
+* [[Instalação e configuração]]
 
- * Web Server: [[Apache]]
- * E-mail Server: [[Postfix]], Dovecot e [[Postfix Admin]]
- * Docker
+* [[Backups]]
 
-* [[Backup de Wordpress]]
+* [[Testes de restauro dos backups]]
 
-* Restauro de Wordpress
+* [[Referências de apoio]]
 
-* Referências
