@@ -2,11 +2,13 @@ Os steps
 
 # step0 
 
-ssh IP  com root, ex. `ssh root@11.22.221.141`. Se der erro (certamente dará se já usou antes do rebuild com mesmo IP), fazer `ssh-keygen -f "/home/fulano/.ssh/known_hosts" -R 11.22.221.141`.
-obs:
-    -trocar fulano pelo usuário local
-    -a senha será enviada por email
+Quando no seu client está usando `ssh` para um determinado endereço (IP ou domínio), o ssh cria uma chave... Quando recriamos tudo com "Rebuild Droplet", essa chave perde a validade, e chamar por exemplo `ssh root@11.22.221.141` vai dar erro.
+Pode-se corrigir com `ssh-keygen -f "/home/fulano/.ssh/known_hosts" -R 11.22.221.141`. <br/>NOTA:  trocar "/fulano" pelo seu usuário local de onde está chamando o ssh; e lembrar que a nova  senha da DigitalOcean virá por e-mail (para o coordenador).
 
+Em seguida fazer git deste projeto
+```sh
+git clone https://github.com/CidadeAmarela/guia-config-servers.git
+```
 
 # step1 
 * https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step1.sh
