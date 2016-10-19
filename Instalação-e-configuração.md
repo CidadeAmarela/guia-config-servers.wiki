@@ -29,7 +29,9 @@ Além da obrigação de uso dos sistemas acima, cada administrador deve document
 
 # Preparo da VM #
  1. No ambiente Digital Ocean, depois do login, navegar para [Droplets](https://cloud.digitalocean.com/droplets). 
- 2. Criar um droplet de 
+ 2. Criar um droplet novo ou fazer REBUILD (mesma coisa com a vantagem de não perder IP).
+ 3. entrar no shell com segurança
+ 4. Seguir [[steps]]
 
 
 Referências: 
