@@ -13,7 +13,9 @@ pode pular se for só teste sem segurança.
 
 # step4 - Postfix
 wget https://sourceforge.net/projects/postfixadmin/files/postfixadmin/postfixadmin-3.0/postfixadmin-3.0.tar.gz/download
+
 sudo DEBIAN_PRIORITY=low apt-get install postfix postfix-mysql
+
 Configuração da instalação:
     General type of mail configuration -> Internet Site
     System mail name -> cidadeamarela
