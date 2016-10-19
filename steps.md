@@ -1,5 +1,10 @@
 Os steps
 
+# step0 
+
+ssh IP  com root, ex. `ssh root@11.22.221.141`. Se der erro (certamente dará se já usou antes do rebuild com mesmo IP), fazer `ssh-keygen -f "/home/peter/.ssh/known_hosts" -R 11.22.221.141`.
+
+
 # step1 
 * https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step1.sh
 ok
