@@ -2,7 +2,10 @@ Os steps
 
 # step0 
 
-ssh IP  com root, ex. `ssh root@11.22.221.141`. Se der erro (certamente dará se já usou antes do rebuild com mesmo IP), fazer `ssh-keygen -f "/home/peter/.ssh/known_hosts" -R 11.22.221.141`.
+ssh IP  com root, ex. `ssh root@11.22.221.141`. Se der erro (certamente dará se já usou antes do rebuild com mesmo IP), fazer `ssh-keygen -f "/home/fulano/.ssh/known_hosts" -R 11.22.221.141`.
+obs:
+-trocar fulano pelo usuário local
+-a senha será enviada por email
 
 
 # step1 
