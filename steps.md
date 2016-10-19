@@ -12,6 +12,18 @@ pode pular se for só teste sem segurança.
 * https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step3.sh
 
 # step4 - Postfix
+wget https://sourceforge.net/projects/postfixadmin/files/postfixadmin/postfixadmin-3.0/postfixadmin-3.0.tar.gz/download
+sudo DEBIAN_PRIORITY=low apt-get install postfix postfix-mysql
+Configuração da instalação:
+    General type of mail configuration -> Internet Site
+    System mail name -> cidadeamarela
+    Root and postmaster mail recipient -> usuário
+    Other destinantions to accept mail for -> localhost, localhost.$mydomain
+    Force sybchronous updates on mail queue -> No
+    Local networks -> 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
+    Mailbox size limit -> 0
+    Local address extension character -> +
+    Internet protocols to use -> all        
 
 * https://github.com/CidadeAmarela/guia-config-servers/blob/master/etc/pfadmin_DOCUMENTS/POSTFIX_CONF.txt
 
