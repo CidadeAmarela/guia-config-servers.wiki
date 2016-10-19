@@ -20,7 +20,7 @@ pode pular se for só teste sem segurança.
 * https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step3.sh
 
 # step4 - Postfix
-wget https://sourceforge.net/projects/postfixadmin/files/postfixadmin/postfixadmin-3.0/postfixadmin-3.0.tar.gz/download
+wget https://sourceforge.net/projects/postfixadmin/files/postfixadmin/postfixadmin-3.0/postfixadmin-3.0.tar.gz
 
 sudo DEBIAN_PRIORITY=low apt-get install postfix postfix-mysql
 
