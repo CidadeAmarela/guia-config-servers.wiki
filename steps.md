@@ -8,11 +8,16 @@ Pode-se corrigir com `ssh-keygen -f "/home/fulano/.ssh/known_hosts" -R 11.22.221
 Em seguida fazer git deste projeto
 ```sh
 git clone https://github.com/CidadeAmarela/guia-config-servers.git
+cd guia-config-servers
+pwd
 ```
+o resultado do `pwd`  deverá ser `/tmp/sandbox/guia-config-servers`.
 
 # step1 
-* https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step1.sh
-ok
+
+rodar [](https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step1.sh)
+ou seja
+...
 
 # step2
 * https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step2.sh
