@@ -32,8 +32,9 @@ virtual_mailbox_limit_override = yes
 virtual_maildir_limit_message = Sorry, the user's maildir has overdrawn his diskspace quota, please try again later.
 virtual_overquota_bounce = yes
 
-Criar na pasta /etc/postfix/sql/:
+Criar pasta sql em /etc/postfix/
 
+Criar na pasta /etc/postfix/sql/:
 mysql_virtual_alias_maps.cf:
 user = postfix
 password = password
