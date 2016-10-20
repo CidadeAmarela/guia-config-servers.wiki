@@ -51,6 +51,9 @@ Configuração da instalação:
 
 # ETC...
 
+### refs importantes
+* https://www.digitalocean.com/community/tutorials/how-to-use-the-wordpress-one-click-install-on-digitalocean
+
 ### testes 
 * `service postfix restart`
 * `echo "Test mail from postfix" | mail -s "Test Postfix2" ppkrauss@gmail.com`
