@@ -94,3 +94,10 @@ dbname = postfix
 query = SELECT quota FROM mailbox WHERE username='%s' AND active = '1'
 
 ```
+INSTALAR POSTFIXADMIN
+# cd /var/www/html
+wget http://downloads.sourceforge.net/project/postfixadmin/postfixadmin/postfixadmin-3.0/postfixadmin-3.0.tar.gz
+# tar -zxf postfixadmin-3.0.tar.gz
+# mv postfixadmin-3.0 pfadm
+# cd pfadm
+#
