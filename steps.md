@@ -69,4 +69,9 @@ cp /var/log/mail.log /var/www/html
 chmod g+rwX /var/www/html/mail.log
 ```
 
+### dicas
+* directories to 755 (-rwxr-xr-x): `find /opt/lampp/htdocs -type d -exec chmod 755 {} \;`  (755 = a+rX)
+
+* files to 644 (-rw-r--r--): `find /opt/lampp/htdocs -type f -exec chmod 644 {} \;`   (644 = a+r)
+
 ...
