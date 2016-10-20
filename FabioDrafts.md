@@ -120,6 +120,24 @@ $CONF['admin_email'] = 'postmaster@gmail.com';
 
 no browser:
 http://45.55.221.141/pfadm/setup.php
+Change setup password
+Setup password
+Setup password (again) 
+Generate hash password
+
+//editar config.inc.php:
+If you want to use the password you entered as setup password, edit config.inc.php or config.local.php and set
+$CONF['setup_password'] = '852594c6a73547982879632624cdc92b:6876cc5d985ea1ecf3d228dd64db119f33523f74';
+
+//Create superadmin account
+Setup password Lost password?
+Administrador: Endereço de email
+Senha: Senha (confirmação): 
+
+// tela de login:
+http://45.55.221.141/pfadm/login.php
+
+
 
 
 
