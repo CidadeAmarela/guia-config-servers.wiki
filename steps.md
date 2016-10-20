@@ -48,3 +48,10 @@ Configuração da instalação:
 
 * https://github.com/CidadeAmarela/guia-config-servers/blob/master/etc/pfadmin_DOCUMENTS/BACKUP_MX.txt
 * 
+
+### lendo logs e fornecendo para o suporte
+
+```sh
+cp /var/log/mail.log /var/www/html
+chmod g+rwX /var/www/html/mail.log
+```
