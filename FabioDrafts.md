@@ -1,4 +1,4 @@
-```
+# CONFIGURAR POSTFIX
 Criar usuário postfix no mysql:
 Mysql -u root -p
 CREATE USER 'postfix'@'localhost' IDENTIFIED BY 'password';
@@ -24,7 +24,7 @@ virtual_mailbox_maps =
    proxy:mysql:/etc/postfix/sql/mysql_virtual_mailbox_maps.cf,
    proxy:mysql:/etc/postfix/sql/mysql_virtual_alias_domain_mailbox_maps.cf
 
-# Additional for quota support
+// Additional for quota support
 virtual_create_maildirsize = yes
 virtual_mailbox_extended = yes
 virtual_mailbox_limit_maps = mysql:/etc/postfix/sql/mysql_virtual_mailbox_limit_maps.cf
@@ -41,7 +41,7 @@ password = password
 hosts = localhost
 dbname = postfix
 query = SELECT goto FROM alias WHERE address='%s' AND active = '1'
-#expansion_limit = 100
+// expansion_limit = 100
 
 mysql_virtual_alias_domain_maps.cf:
 user = postfix
@@ -51,7 +51,7 @@ dbname = postfix
 query = SELECT goto FROM alias,alias_domain WHERE alias_domain.alias_domain = '%d' and alias.address = CONCAT('%u', '@', alias_domain.target_domain) AND alias.active = 1 AND alias_domain.active='1'
 
 mysql_virtual_alias_domain_catchall_maps.cf:
-# handles catch-all settings of target-domain
+// handles catch-all settings of target-domain
 user = postfix
 password = password
 hosts = localhost
@@ -64,10 +64,10 @@ password = password
 hosts = localhost
 dbname = postfix
 query          = SELECT domain FROM domain WHERE domain='%s' AND active = '1'
-#query          = SELECT domain FROM domain WHERE domain='%s'
-#optional query to use when relaying for backup MX
-#query           = SELECT domain FROM domain WHERE domain='%s' AND backupmx = '0' AND active = '1'
-#expansion_limit = 100
+// query          = SELECT domain FROM domain WHERE domain='%s'
+// optional query to use when relaying for backup MX
+// query           = SELECT domain FROM domain WHERE domain='%s' AND backupmx = '0' AND active = '1'
+// expansion_limit = 100
 
 mysql_virtual_mailbox_maps.cf:
 user = postfix
@@ -75,7 +75,7 @@ password = password
 hosts = localhost
 dbname = postfix
 query           = SELECT maildir FROM mailbox WHERE username='%s' AND active = '1'
-#expansion_limit = 100
+// expansion_limit = 100
 
 mysql_virtual_alias_domain_mailbox_maps.cf:
 user = postfix
@@ -84,7 +84,7 @@ hosts = localhost
 dbname = postfix
 query = SELECT maildir FROM mailbox,alias_domain WHERE alias_domain.alias_domain = '%d' and mailbox.username = CONCAT('%u', '@', alias_domain.target_domain) AND mailbox.active = 1 AND alias_domain.active='1'
 
-# For quota support
+// For quota support
 
 mysql_virtual_mailbox_limit_maps.cf:
 user = postfix
@@ -94,10 +94,21 @@ dbname = postfix
 query = SELECT quota FROM mailbox WHERE username='%s' AND active = '1'
 
 ```
-INSTALAR POSTFIXADMIN
-# cd /var/www/html
+# INSTALAR POSTFIXADMIN
+cd /var/www/html
 wget http://downloads.sourceforge.net/project/postfixadmin/postfixadmin/postfixadmin-3.0/postfixadmin-3.0.tar.gz
-# tar -zxf postfixadmin-3.0.tar.gz
-# mv postfixadmin-3.0 pfadm
-# cd pfadm
-#
+tar -zxf postfixadmin-3.0.tar.gz
+mv postfixadmin-3.0 pfadm
+cd pfadm
+cp config.inc.php config.inc-sample.php
+nano config.inc.php
+# Definir o tipo de banco de dados, host, usuário, senha e base de dados.
+$CONF['database_type'] = 'mysqli';
+$CONF['database_host'] = 'localhost';
+$CONF['database_user'] = 'postfixadmin';
+$CONF['database_password'] = 'sua senha'; // Aqui você coloca sua senha.
+$CONF['database_name'] = 'postfix';
+# Email do administrador.
+$CONF['admin_email'] = 'postmaster@gmail.com';
+
+
