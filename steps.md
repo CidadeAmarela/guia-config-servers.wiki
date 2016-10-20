@@ -52,7 +52,9 @@ Configuração da instalação:
 # ETC...
 
 ### refs importantes
-* https://www.digitalocean.com/community/tutorials/how-to-use-the-wordpress-one-click-install-on-digitalocean
+
+* detalhes mysql nesta imagem droplet, https://www.digitalocean.com/community/tutorials/how-to-use-the-wordpress-one-click-install-on-digitalocean
+* nosso padrão de log-teste http://45.55.221.141/mail.log
 
 ### testes 
 * `service postfix restart`
