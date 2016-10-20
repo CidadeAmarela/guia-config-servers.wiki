@@ -95,20 +95,32 @@ query = SELECT quota FROM mailbox WHERE username='%s' AND active = '1'
 
 ```
 # INSTALAR POSTFIXADMIN
+apt-get install php7.0-mbstring
+apt-get install php7.0-imap
+service apache2 restart
+
 cd /var/www/html
 wget http://downloads.sourceforge.net/project/postfixadmin/postfixadmin/postfixadmin-3.0/postfixadmin-3.0.tar.gz
 tar -zxf postfixadmin-3.0.tar.gz
 mv postfixadmin-3.0 pfadm
 cd pfadm
+chmod -R 777 templates_c
 cp config.inc.php config.inc-sample.php
 nano config.inc.php
-# Definir o tipo de banco de dados, host, usuário, senha e base de dados.
+// Setar para true.
+$CONF['configured'] = true;
+// Definir o tipo de banco de dados, host, usuário, senha e base de dados.
 $CONF['database_type'] = 'mysqli';
 $CONF['database_host'] = 'localhost';
 $CONF['database_user'] = 'postfixadmin';
 $CONF['database_password'] = 'sua senha'; // Aqui você coloca sua senha.
 $CONF['database_name'] = 'postfix';
-# Email do administrador.
+// Email do administrador.
 $CONF['admin_email'] = 'postmaster@gmail.com';
+
+no browser:
+http://45.55.221.141/pfadm/setup.php
+
+
 
 
