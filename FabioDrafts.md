@@ -1,3 +1,4 @@
+```
 Criar usuário postfix no mysql:
 Mysql -u root -p
 CREATE USER 'postfix'@'localhost' IDENTIFIED BY 'password';
@@ -91,3 +92,4 @@ hosts = localhost
 dbname = postfix
 query = SELECT quota FROM mailbox WHERE username='%s' AND active = '1'
 
+```
