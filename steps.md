@@ -43,6 +43,8 @@ pode pular se for só teste sem segurança.
 * https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step3.sh
 Responder "Y" ou "yes" para tudo.
 
+No final conferir com `sh scripts/step3_checks.sh | diff dumps/step3.txt -` para atestar que foi tudo ok.
+
 # step4 - Postfix
 wget https://sourceforge.net/projects/postfixadmin/files/postfixadmin/postfixadmin-3.0/postfixadmin-3.0.tar.gz
 
