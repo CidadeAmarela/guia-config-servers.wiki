@@ -1,3 +1,16 @@
+# INSTALAÇÃO POSTIFIX
+DEBIAN_PRIORITY=low apt-get install postfix postfix-mysql
+1º tela interativa = ok
+2º tela interativa = Internet Site
+3º tela interativa = yellowtown.org
+4º tela interativa = colocar email do system administrator
+5º tela interativa = $myhostanme, localhost, localhost.$mydomain
+6º tela interativa = no
+7º tela interativa = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
+8º tela interativa = 0
+9º tela interativa = +
+10º tela interativa = all
+
 # CONFIGURAR POSTFIX
 Criar usuário postfix no mysql:
 Mysql -u root -p
