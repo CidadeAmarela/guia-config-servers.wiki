@@ -5,19 +5,23 @@ Os steps
 Quando no seu client está usando `ssh` para um determinado endereço (IP ou domínio), o ssh cria uma chave... Quando recriamos tudo com "Rebuild Droplet", essa chave perde a validade, e chamar por exemplo `ssh root@11.22.221.141` vai dar erro.
 Pode-se corrigir com `ssh-keygen -f "/home/fulano/.ssh/known_hosts" -R 11.22.221.141`. <br/>NOTA:  trocar "/fulano" pelo seu usuário local de onde está chamando o ssh; e lembrar que a nova  senha da DigitalOcean virá por e-mail (para o coordenador).
 
-Em seguida fazer git deste projeto
-```sh
-git clone https://github.com/CidadeAmarela/guia-config-servers.git
-cd guia-config-servers
-pwd
-```
-o resultado do `pwd`  deverá ser `/tmp/sandbox/guia-config-servers`.
 
 # step1 
 
-rodar [](https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step1.sh)
-ou seja
-...
+Em seguida, a primeira coisa a fazer depois da troca de senha no `ssh`,  clonar o git deste projeto:
+```sh
+mkdir /tmp/sandbox
+cd /tmp/sandbox
+git clone https://github.com/CidadeAmarela/guia-config-servers.git
+cd guia-config-servers/scripts
+pwd
+```
+o resultado do `pwd`  deverá ser `/tmp/sandbox/guia-config-servers/scripts`.
+
+rodar [step1](https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step1.sh)
+ou seja `sh step1.sh`. Atenção:
+* usar espaço para selecionar/deselecionar o pt-BR na primeira tela interativa
+* posicionar o cursor sobre C.en-UTF8 na segunda tela, relativa ao ambiente shel, que precisa ser ingles para as mensagens de erro serem mais facilmente rastreáveis em guias e fóruns bons.
 
 # step2
 * https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step2.sh
