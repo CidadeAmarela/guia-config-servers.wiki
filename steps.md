@@ -1,10 +1,12 @@
 Os steps
 
+# steo -1
+Escolha do Droplet (imagem): "ubuntu 16 LTS" no Google e na UBUNTU é `16.04.1` , qualquer outra coisa corre o risco de não ser LTS, fique com o LTS.
+
 # step0 
 
 Quando no seu client está usando `ssh` para um determinado endereço (IP ou domínio), o ssh cria uma chave... Quando recriamos tudo com "Rebuild Droplet", essa chave perde a validade, e chamar por exemplo `ssh root@11.22.221.141` vai dar erro.
 Pode-se corrigir com `ssh-keygen -f "/home/fulano/.ssh/known_hosts" -R 11.22.221.141`. <br/>NOTA:  trocar "/fulano" pelo seu usuário local de onde está chamando o ssh; e lembrar que a nova  senha da DigitalOcean virá por e-mail (para o coordenador).
-
 
 # step1 
 
@@ -13,15 +15,23 @@ Em seguida, a primeira coisa a fazer depois da troca de senha no `ssh`,  clonar 
 mkdir /tmp/sandbox
 cd /tmp/sandbox
 git clone https://github.com/CidadeAmarela/guia-config-servers.git
-cd guia-config-servers/scripts
+cd guia-config-servers
 pwd
 ```
-o resultado do `pwd`  deverá ser `/tmp/sandbox/guia-config-servers/scripts`.
+o resultado do `pwd`  deverá ser `/tmp/sandbox/guia-config-servers`.
 
 rodar [step1](https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step1.sh)
-ou seja `sh step1.sh`. Atenção:
+ou seja `sh scripts/step1.sh`. Atenção:
 * usar espaço para selecionar/deselecionar o pt-BR na primeira tela interativa
 * posicionar o cursor sobre C.en-UTF8 na segunda tela, relativa ao ambiente shel, que precisa ser ingles para as mensagens de erro serem mais facilmente rastreáveis em guias e fóruns bons.
+* sair do shel com `exit`
+
+Ao voltar com `ssh`,
+```sh
+cd /tmp/sandbox/guia-config-servers
+sh scripts/step1_checks.sh | diff dumps/step1.txt -
+```
+se o diff acima não devolver nada (significa "arquivos identicos") então perfeito.
 
 # step2
 * https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step2.sh
