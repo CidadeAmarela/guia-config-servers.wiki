@@ -37,8 +37,11 @@ se o diff acima não devolver nada (significa "arquivos identicos") então perfe
 * https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step2.sh
 pode pular se for só teste sem segurança.
 
-# step3- ..
+# step3
+é o mais demorado ... reservar pelo menos 10 minutos e cuidado com o ssh que pode perder conexão.
+
 * https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step3.sh
+Responder "Y" ou "yes" para tudo.
 
 # step4 - Postfix
 wget https://sourceforge.net/projects/postfixadmin/files/postfixadmin/postfixadmin-3.0/postfixadmin-3.0.tar.gz
