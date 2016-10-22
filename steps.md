@@ -21,7 +21,8 @@ pwd
 o resultado do `pwd`  deverá ser `/tmp/sandbox/guia-config-servers`.
 
 rodar [step1](https://github.com/CidadeAmarela/guia-config-servers/blob/master/scripts/step1.sh)
-ou seja `sh scripts/step1.sh`. Atenção:
+ou seja `sh scripts/step1.sh`. **Atenção**:
+* manter terminal em janela grande para não comprometer telas interativas
 * usar espaço para selecionar/deselecionar o pt-BR na primeira tela interativa
 * posicionar o cursor sobre C.en-UTF8 na segunda tela, relativa ao ambiente shel, que precisa ser ingles para as mensagens de erro serem mais facilmente rastreáveis em guias e fóruns bons.
 * sair do shel com `exit`
