@@ -46,11 +46,12 @@ Responder "Y" ou "yes" para tudo.
 No final conferir com `sh scripts/step3_checks.sh | diff dumps/step3.txt -` para atestar que foi tudo ok.
 
 # step4 - Postfix
+```sh
 wget https://sourceforge.net/projects/postfixadmin/files/postfixadmin/postfixadmin-3.0/postfixadmin-3.0.tar.gz
-
 sudo DEBIAN_PRIORITY=low apt-get install postfix postfix-mysql
-
+```
 Configuração da instalação:
+```
     General type of mail configuration -> Internet Site
     System mail name -> cidadeamarela
     Root and postmaster mail recipient -> usuário
@@ -60,8 +61,14 @@ Configuração da instalação:
     Mailbox size limit -> 0
     Local address extension character -> +
     Internet protocols to use -> all        
-
+```
 * https://github.com/CidadeAmarela/guia-config-servers/blob/master/etc/pfadmin_DOCUMENTS/POSTFIX_CONF.txt
+
+TESTES MINIMOS E AUDITORIA
+* `tail /var/log/mail.log`
+* `php scripts/testmail.php -h` 
+* ... testar com thunderbird ...
+* ...
 
 # ...
 
