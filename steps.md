@@ -1,9 +1,9 @@
 Os steps
 
-# steo -1
+# Preparo
 Escolha do Droplet (imagem): "ubuntu 16 LTS" no Google e na UBUNTU é `16.04.1` , qualquer outra coisa corre o risco de não ser LTS, fique com o LTS.
 
-# step0 
+### ssh
 
 Quando no seu client está usando `ssh` para um determinado endereço (IP ou domínio), o ssh cria uma chave... Quando recriamos tudo com "Rebuild Droplet", essa chave perde a validade, e chamar por exemplo `ssh root@11.22.221.141` vai dar erro.
 Pode-se corrigir com `ssh-keygen -f "/home/fulano/.ssh/known_hosts" -R 11.22.221.141`. <br/>NOTA:  trocar "/fulano" pelo seu usuário local de onde está chamando o ssh; e lembrar que a nova  senha da DigitalOcean virá por e-mail (para o coordenador).
