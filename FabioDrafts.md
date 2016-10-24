@@ -1,33 +1,43 @@
 # INSTALAÇÃO POSTIFIX
-apt-get install postfix postfix-mysql
-1º tela interativa = ok
-2º tela interativa = Internet Site
-3º tela interativa = yellowtown.org
-4º tela interativa = colocar email do system administrator
-5º tela interativa = $myhostanme, localhost, localhost.$mydomain
-6º tela interativa = no
-7º tela interativa = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
-8º tela interativa = 0
-9º tela interativa = +
-10º tela interativa = all
+`apt-get install postfix postfix-mysql`
+
+* 1º tela interativa = ok
+* 2º tela interativa = Internet Site
+* 3º tela interativa = yellowtown.org
+* 4º tela interativa = colocar email do system administrator
+* 5º tela interativa = $myhostanme, localhost, localhost.$mydomain
+* 6º tela interativa = no
+* 7º tela interativa = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
+* 8º tela interativa = 0
+* 9º tela interativa = +
+* 10º tela interativa = all
+
 OBS: havendo necessidade, reconfigurar utilizando dpkg-reconfigure postfix.
 
-#INSTALAÇÃO MAILUTILS
-// teste de envio do postfix
-echo "Teste de e-mail com postfix" | mail -s "Teste Postfix" voce@exemplo.com.br
+#INSTALAÇÃO MAIL-UTILS
 
+```sh
+# teste de envio do postfix
+echo "Teste de e-mail com postfix" | mail -s "Teste Postfix" voce@exemplo.com.br
+```
 
 # CONFIGURAR POSTFIX
-Criar usuário postfix no mysql:
-Mysql -u root -p
+
+Criar usuário postfix no mysql: `mysql -u root -p`,
+```sql
 CREATE USER 'postfix'@'localhost' IDENTIFIED BY 'password';
 GRANT ALL PRIVILEGES ON * . * TO 'postfix'@'localhost';
 FLUSH PRIVILEGES;
+```
 
-Criar BD postfix no mysql:
+em seguida criar BD postfix, ainda no mysql:
+```sql
 CREATE DATABASE postfix DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
+```
 
 Adicionar no arquivo /etc/postfix/main.cf:
+
+```
 myshostname = nomedoservidor.dominio.com.br
 mydomain = dominio.com.br
 myorigin = $mydomain
@@ -50,11 +60,14 @@ virtual_mailbox_limit_maps = mysql:/etc/postfix/sql/mysql_virtual_mailbox_limit_
 virtual_mailbox_limit_override = yes
 virtual_maildir_limit_message = Sorry, the user's maildir has overdrawn his diskspace quota, please try again later.
 virtual_overquota_bounce = yes
+```
 
 Criar pasta sql em /etc/postfix/
 
 Criar na pasta /etc/postfix/sql/:
 mysql_virtual_alias_maps.cf:
+
+```
 user = postfix
 password = password
 hosts = localhost
@@ -111,9 +124,9 @@ password = password
 hosts = localhost
 dbname = postfix
 query = SELECT quota FROM mailbox WHERE username='%s' AND active = '1'
-
 ```
 # INSTALAR POSTFIXADMIN
+```sh
 apt-get install php7.0-mbstring
 apt-get install php7.0-imap
 service apache2 restart
@@ -125,7 +138,9 @@ mv postfixadmin-3.0 pfadm
 cd pfadm
 chmod -R 777 templates_c
 cp config.inc.php config.inc-sample.php
-nano config.inc.php
+```
+No `nano config.inc.php`
+```php
 // Setar para true.
 $CONF['configured'] = true;
 // Definir o tipo de banco de dados, host, usuário, senha e base de dados.
@@ -136,9 +151,11 @@ $CONF['database_password'] = 'sua senha'; // Aqui você coloca sua senha.
 $CONF['database_name'] = 'postfix';
 // Email do administrador.
 $CONF['admin_email'] = 'postmaster@gmail.com';
+```
 
-no browser:
-http://45.55.221.141/pfadm/setup.php
+no browser: http://45.55.221.141/pfadm/setup.php
+
+```
 Change setup password
 Setup password
 Setup password (again) 
@@ -155,9 +172,7 @@ Senha: Senha (confirmação):
 
 // tela de login:
 http://45.55.221.141/pfadm/login.php
-
-
-
+```
 
 
 
