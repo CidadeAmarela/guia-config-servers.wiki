@@ -66,6 +66,7 @@ Configuração da instalação:
 * https://github.com/CidadeAmarela/guia-config-servers/blob/master/etc/pfadmin_DOCUMENTS/POSTFIX_CONF.txt
 
 TESTES MINIMOS E AUDITORIA
+* `diff dumps/main.cf /etc/postfix/main.cf`
 * `tail /var/log/mail.log`
 * `php scripts/testmail.php -h` 
 * ... testar com thunderbird ...
