@@ -10,6 +10,7 @@ apt-get install postfix postfix-mysql
 8º tela interativa = 0
 9º tela interativa = +
 10º tela interativa = all
+OBS: havendo necessidade, reconfigurar utilizando dpkg-reconfigure postfix.
 
 #INSTALAÇÃO MAILUTILS
 // teste de envio do postfix
