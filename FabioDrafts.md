@@ -1,5 +1,5 @@
 # INSTALAÇÃO POSTIFIX
-DEBIAN_PRIORITY=low apt-get install postfix postfix-mysql
+apt-get install postfix postfix-mysql
 1º tela interativa = ok
 2º tela interativa = Internet Site
 3º tela interativa = yellowtown.org
@@ -10,6 +10,11 @@ DEBIAN_PRIORITY=low apt-get install postfix postfix-mysql
 8º tela interativa = 0
 9º tela interativa = +
 10º tela interativa = all
+
+#INSTALAÇÃO MAILUTILS
+// teste de envio do postfix
+echo "Teste de e-mail com postfix" | mail -s "Teste Postfix" voce@exemplo.com.br
+
 
 # CONFIGURAR POSTFIX
 Criar usuário postfix no mysql:
