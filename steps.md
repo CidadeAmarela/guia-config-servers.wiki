@@ -1,7 +1,14 @@
 Os steps
 
 # Preparo
+
+### Dominios
+* ...
+
+### Droplet
 Escolha do Droplet (imagem): "ubuntu 16 LTS" no Google e na UBUNTU é `16.04.1` , qualquer outra coisa corre o risco de não ser LTS, fique com o LTS.
+
+Como vai ser usado para envio de e-mails, "o Droplet precisa ser rotulado com um fully qualified domain name (example something.com)"([suporte](https://www.digitalocean.com/community/questions/how-do-i-setup-a-ptr-record?answer=26923)) antes de criar seu [*PTR  record* local](https://www.siteground.com/kb/what_is_a_ptr_record_and_how_to_add_one/) no Droplet. Para renomear o Droplet selecione ele no painel de conrole e clique no nome (é um link sem nenhum botão muito óbvio). 
 
 ### ssh
 
@@ -70,7 +77,7 @@ TESTES MINIMOS E AUDITORIA
 * `tail /var/log/mail.log`
 * `php scripts/testmail.php -h` 
 * ... testar com thunderbird ...
-* ...
+* ... Importante tutorial para [Checking FQDN, Reverse-DNS/PTR, MX](https://easyengine.io/tutorials/mail/fqdn-reverse-dns-ptr-mx-record-checks/).
 
 # ...
 
