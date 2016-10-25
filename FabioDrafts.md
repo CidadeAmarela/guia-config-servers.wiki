@@ -174,5 +174,10 @@ Senha: Senha (confirmação):
 http://45.55.221.141/pfadm/login.php
 ```
 
+#REFS
+_Virtual alias domain_:
+* http://www.postfix.org/VIRTUAL_README.html
+* http://www.postfix.org/postconf.5.html#virtual_alias_domains
+
 
 
