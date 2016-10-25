@@ -21,7 +21,7 @@ OBS: havendo necessidade, reconfigurar utilizando dpkg-reconfigure postfix.
 echo "Teste de e-mail com postfix" | mail -s "Teste Postfix" voce@exemplo.com.br
 ```
 
-# CONFIGURAR POSTFIX
+# CONFIGURAÇÃO POSTFIX
 
 Criar usuário postfix no mysql: `mysql -u root -p`,
 ```sql
@@ -125,7 +125,7 @@ hosts = localhost
 dbname = postfix
 query = SELECT quota FROM mailbox WHERE username='%s' AND active = '1'
 ```
-# INSTALAR POSTFIXADMIN
+# INSTALAÇÃO POSTFIXADMIN
 ```sh
 apt-get install php7.0-mbstring
 apt-get install php7.0-imap
@@ -179,5 +179,5 @@ _Virtual alias domain_:
 * http://www.postfix.org/VIRTUAL_README.html
 * http://www.postfix.org/postconf.5.html#virtual_alias_domains
 
-
-
+# INSTALAÇÃO DOVECOT
+sudo apt-get install dovecot-imapd dovecot-pop3d
