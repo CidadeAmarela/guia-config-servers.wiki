@@ -196,8 +196,9 @@ mail_location = mbox:~/mail:INBOX=/var/mail/%u
 adicionar a linha:
 mail_location = maildir:~/Maildir
 
-**TESTAR DOVECOT**
-dovecot -n
+/etc/dovecot/conf.d/10-auth.conf
+auth_mechanisms = plain login
+
 
 criar pastas para futuro usuários:
 sudo maildirmake.dovecot /etc/skel/Maildir
@@ -214,7 +215,9 @@ sudo chmod -R 700 /home/myuser/Maildir
 start dovecot:
 /etc/init.d/dovecot start
 
-testar:
+**TESTAR DOVECOT**
+dovecot -n
+
 telnet localhost pop3
 telnet localhost imap2
 openssl s_client -connect mail.domain.ext:993
