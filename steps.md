@@ -1,1 +1,0 @@
-foi para https://github.com/CidadeAmarela/guia-config-servers/blob/master/SPEC2_instalConfig.md
