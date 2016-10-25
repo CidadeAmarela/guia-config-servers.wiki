@@ -211,6 +211,17 @@ sudo cp -r /etc/skel/Maildir /home/myuser/
 sudo chown -R myuser:usergroup /home/myuser/Maildir
 sudo chmod -R 700 /home/myuser/Maildir
 
+start dovecot:
+/etc/init.d/dovecot start
+
+testar:
+telnet localhost pop3
+telnet localhost imap2
+openssl s_client -connect mail.domain.ext:993
+
+verificar se portas 25, 143 e 993 estão abertas:
+netstat -A inet -nlp
+
 
 
 
