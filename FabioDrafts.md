@@ -257,7 +257,11 @@ dovecot -n
 
 telnet localhost pop3
 telnet localhost imap2
+
 openssl s_client -connect mail.domain.ext:993
+A1 LOGIN username password
+A2 LIST "" "*"
+A3 EXAMINE INBOX
 
 verificar se portas 25, 143 e 993 estão abertas:
 netstat -A inet -nlp
