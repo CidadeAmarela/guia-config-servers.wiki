@@ -1,1 +1,0 @@
-foi para https://github.com/CidadeAmarela/guia-config-servers/blob/master/SPEC1_requisitosGerais.md
