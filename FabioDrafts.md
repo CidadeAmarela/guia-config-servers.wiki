@@ -186,8 +186,7 @@ sudo apt-get install dovecot-imapd dovecot-pop3d
 
 /etc/dovecot/dovecot.conf
 adicionar:
-protocols = pop3 pop3s imap imaps
-pop3_uidl_format = %08Xu%08Xv
+protocols = pop3 imap
 mail_location = maildir:/home/%u/Maildir
 
 /etc/dovecot/conf.d/10-mail.conf
@@ -198,6 +197,28 @@ mail_location = maildir:~/Maildir
 
 /etc/dovecot/conf.d/10-auth.conf
 auth_mechanisms = plain login
+
+/etc/dovecot/conf.d/20-pop3.conf
+descomentar abaixo:
+pop3_uidl_format = %08Xu%08Xv
+editar como abaixo:
+pop3_client_workarounds = outlook-no-nuls oe-ns-eoh
+
+**Postfix smtp-auth**
+/etc/dovecot/conf.d/10-master.conf
+comentar abaixo:
+#unix_listener auth-userdb {
+    #mode = 0666
+    #user =
+    #group =
+  #}
+editar como abaixo:
+ # Postfix smtp-auth
+   unix_listener /var/spool/postfix/private/auth {
+    mode = 0666
+    user = postfix
+    group = postfix
+   }
 
 
 criar pastas para futuro usuários:
