@@ -220,7 +220,23 @@ editar como abaixo:
     group = postfix
    }
 
+**SSL**
+/etc/dovecot/conf.d/10-ssl.conf
+ssl = yes
+ssl_cert = </etc/ssl/certs/ssl-cert-snakeoil.pem
+ssl_key = </etc/ssl/private/ssl-cert-snakeoil.key
 
+**Iptables port additions**
+sudo iptables -I INPUT 2 -p tcp --dport 587 -j ACCEPT
+sudo iptables -I INPUT 3 -p tcp --dport 110 -j ACCEPT
+sudo iptables -I INPUT 4 -p tcp --dport 143 -j ACCEPT
+sudo iptables -I INPUT 5 -p tcp --dport 993 -j ACCEPT
+sudo iptables -I INPUT 6 -p tcp --dport 995 -j ACCEPT
+
+sudo /etc/init.d/iptables save
+sudo /etc/init.d/iptables restart
+
+**Pastas e usuários**
 criar pastas para futuro usuários:
 sudo maildirmake.dovecot /etc/skel/Maildir
 sudo maildirmake.dovecot /etc/skel/Maildir/.Drafts
@@ -236,7 +252,7 @@ sudo chmod -R 700 /home/myuser/Maildir
 start dovecot:
 /etc/init.d/dovecot start
 
-**TESTAR DOVECOT**
+**Testar Dovecot**
 dovecot -n
 
 telnet localhost pop3
@@ -245,6 +261,22 @@ openssl s_client -connect mail.domain.ext:993
 
 verificar se portas 25, 143 e 993 estão abertas:
 netstat -A inet -nlp
+
+systemctl status dovecot.service
+
+**Configuração Postfix**
+/etc/postfix/main.cf
+inserir linhas abaixo:
+smtpd_sasl_auth_enable = yes
+smtpd_sasl_security_options = noanonymous
+smtpd_sasl_local_domain = $myhostname
+smtpd_recipient_restrictions = permit_sasl_authenticated,permit_mynetworks, reject_unauth_destination
+broken_sasl_auth_clients = yes
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+
+service postfix restart
+
 
 
 
