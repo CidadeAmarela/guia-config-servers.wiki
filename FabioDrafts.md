@@ -181,3 +181,26 @@ _Virtual alias domain_:
 
 # INSTALAÇÃO DOVECOT
 sudo apt-get install dovecot-imapd dovecot-pop3d
+
+**CONFIGURAÇÃO**
+
+/etc/dovecot/dovecot.conf
+adicionar:
+protocols = pop3 pop3s imap imaps
+pop3_uidl_format = %08Xu%08Xv
+mail_location = maildir:/home/%u/Maildir
+
+/etc/dovecot/conf.d/10-mail.conf
+comentar a linha:
+mail_location = mbox:~/mail:INBOX=/var/mail/%u
+adicionar a linha:
+mail_location = maildir:~/Maildir
+
+**TESTAR DOVECOT**
+dovecot -n
+
+
+
+
+
+
