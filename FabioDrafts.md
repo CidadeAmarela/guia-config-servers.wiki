@@ -199,7 +199,17 @@ mail_location = maildir:~/Maildir
 **TESTAR DOVECOT**
 dovecot -n
 
+criar pastas para futuro usuários:
+sudo maildirmake.dovecot /etc/skel/Maildir
+sudo maildirmake.dovecot /etc/skel/Maildir/.Drafts
+sudo maildirmake.dovecot /etc/skel/Maildir/.Sent
+sudo maildirmake.dovecot /etc/skel/Maildir/.Trash
+sudo maildirmake.dovecot /etc/skel/Maildir/.Templates
 
+e pastas para usuários existentes:
+sudo cp -r /etc/skel/Maildir /home/myuser/
+sudo chown -R myuser:usergroup /home/myuser/Maildir
+sudo chmod -R 700 /home/myuser/Maildir
 
 
 
