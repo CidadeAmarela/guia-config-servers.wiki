@@ -250,20 +250,8 @@ sudo chmod -R 700 /home/myuser/Maildir
 
 
 **Dovecot quota**
-/etc/dovecot/conf.d/20-imap.conf:
-protocol imap {
-  quota = dict:storage=200000 proxy::quota
-}
-
-/etc/dovecot/conf.d/20-pop3.conf:
-protocol pop3 {
-  mail_plugins = quota
-}
-
-/etc/dovecot/conf.d/15-lda.conf:
-protocol lda {
-  mail_plugins = quota
-}
+/etc/dovecot/conf.d/10-mail.conf:
+mail_plugins = quota
 
 /etc/dovecot/dovecot.conf
 dict {
