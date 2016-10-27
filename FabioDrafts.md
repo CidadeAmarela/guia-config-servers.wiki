@@ -179,13 +179,13 @@ _Virtual alias domain_:
 * http://www.postfix.org/postconf.5.html#virtual_alias_domains
 
 # INSTALAÇÃO DOVECOT
-sudo apt-get install dovecot-imapd dovecot-pop3d
+sudo apt-get install dovecot-imapd dovecot-pop3d dovecot-lmtpd dovecot-mysql
 
 **CONFIGURAÇÃO**
 
 /etc/dovecot/dovecot.conf
 adicionar:
-protocols = pop3 imap
+protocols = pop3 imap lmtp
 mail_location = maildir:/home/%u/Maildir
 
 /etc/dovecot/conf.d/10-mail.conf
@@ -226,7 +226,7 @@ ssl_cert = </etc/ssl/certs/ssl-cert-snakeoil.pem
 ssl_key = </etc/ssl/private/ssl-cert-snakeoil.key
 
 **Dovecot *sql setup**
-/etc/dovecot/dovecot-sql.conf
+/etc/dovecot/dovecot-sql.conf.ext
 connect = host=localhost dbname=postfix user=postfix password=senha
 driver = mysql
 default_pass_scheme = MD5-CRYPT
@@ -265,8 +265,32 @@ protocol lda {
   mail_plugins = quota
 }
 
+/etc/dovecot/dovecot.conf
+dict {
+  quota = mysql:/etc/dovecot/dovecot-dict-quota.conf
+}
 
+/etc/dovecot/conf.d/90-quota.conf:
+plugin {
+  quota = dict:storage=200000 proxy::quota
+}
 
+/etc/dovecot/dovecot-sql.conf.ext:
+user_query = SELECT maildir, 1001 AS uid, 1001 AS gid, CONCAT('dict:storage=',floor(quota/1000),' proxy::quota') as quota FROM mailbox WHERE username = '%u' AND active='1'
+
+**criar arquivo:**
+/etc/dovecot/dovecot-dict-quota.conf:
+driver = mysql
+connect = host=localhost dbname=postfix user=postfix password=senha
+default_pass_scheme = MD5-CRYPT
+table = quota
+select_field = current
+where_field = path
+username_field = username
+
+**habilitar suporte a quota no Postfixadmin**
+/var/www/html/pfadm/config.inc.php:
+$CONF['new_quota_table'] = 'YES'
 
 start dovecot:
 /etc/init.d/dovecot start
