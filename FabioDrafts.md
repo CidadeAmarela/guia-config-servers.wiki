@@ -94,10 +94,10 @@ user = postfix
 password = password
 hosts = localhost
 dbname = postfix
-query          = SELECT domain FROM domain WHERE domain='%s' AND active = '1'
-// query          = SELECT domain FROM domain WHERE domain='%s'
+query = SELECT domain FROM domain WHERE domain='%s' AND active = '1'
+// query = SELECT domain FROM domain WHERE domain='%s'
 // optional query to use when relaying for backup MX
-// query           = SELECT domain FROM domain WHERE domain='%s' AND backupmx = '0' AND active = '1'
+// query = SELECT domain FROM domain WHERE domain='%s' AND backupmx = '0' AND active = '1'
 // expansion_limit = 100
 
 mysql_virtual_mailbox_maps.cf:
@@ -105,7 +105,7 @@ user = postfix
 password = password
 hosts = localhost
 dbname = postfix
-query           = SELECT maildir FROM mailbox WHERE username='%s' AND active = '1'
+query = SELECT maildir FROM mailbox WHERE username='%s' AND active = '1'
 // expansion_limit = 100
 
 mysql_virtual_alias_domain_mailbox_maps.cf:
@@ -138,7 +138,7 @@ cd pfadm
 chmod -R 777 templates_c
 cp config.inc.php config.inc-sample.php
 ```
-No `nano config.inc.php`
+/var/www/pfadm/config.inc.php:
 ```php
 // Setar para true.
 $CONF['configured'] = true;
@@ -226,24 +226,14 @@ ssl_cert = </etc/ssl/certs/ssl-cert-snakeoil.pem
 ssl_key = </etc/ssl/private/ssl-cert-snakeoil.key
 
 **Dovecot *sql setup**
-Criar no BD postfix:
- CREATE TABLE users (
-     username VARCHAR(128) NOT NULL,
-     domain VARCHAR(128) NOT NULL,
-     password VARCHAR(64) NOT NULL,
-     home VARCHAR(255) NOT NULL,
-     uid INTEGER NOT NULL,
-     gid INTEGER NOT NULL,
-     active CHAR(1) DEFAULT 'Y' NOT NULL
- );
-
 /etc/dovecot/dovecot-sql.conf
 connect = host=localhost dbname=postfix user=postfix password=senha
 driver = mysql
 default_pass_scheme = MD5-CRYPT
-
-
-
+user_query = SELECT maildir, 1001 AS uid, 1001 AS gid FROM mailbox WHERE username = '%u' AND active='1'
+password_query = SELECT username AS user,password FROM mailbox WHERE username = '%u' AND active='1'
+user_query = SELECT CONCAT('/home/%u/Maildir/', maildir) AS home, 1001 AS uid, 1001 AS gid, 
+	CONCAT('*:bytes=', quota) AS quota_rule FROM mailbox WHERE username = '%u' AND active='1'
 
 **Pastas e usuários**
 criar pastas para futuro usuários:
@@ -257,6 +247,26 @@ e pastas para usuários existentes:
 sudo cp -r /etc/skel/Maildir /home/myuser/
 sudo chown -R myuser:usergroup /home/myuser/Maildir
 sudo chmod -R 700 /home/myuser/Maildir
+
+
+**Dovecot quota**
+/etc/dovecot/conf.d/20-imap.conf:
+protocol imap {
+  quota = dict:storage=200000 proxy::quota
+}
+
+/etc/dovecot/conf.d/20-pop3.conf:
+protocol pop3 {
+  mail_plugins = quota
+}
+
+/etc/dovecot/conf.d/15-lda.conf:
+protocol lda {
+  mail_plugins = quota
+}
+
+
+
 
 start dovecot:
 /etc/init.d/dovecot start
