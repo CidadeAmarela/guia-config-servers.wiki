@@ -42,7 +42,7 @@ myshostname = nomedoservidor.dominio.com.br
 mydomain = dominio.com.br
 myorigin = $mydomain
 mydestination = localhost, localhost.$mydomain
-mynetworks = colocar os ips ou subnet
+mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
 
 virtual_mailbox_domains = proxy:mysql:/etc/postfix/sql/mysql_virtual_domains_maps.cf
 virtual_alias_maps =
@@ -62,12 +62,11 @@ virtual_maildir_limit_message = Sorry, the user's maildir has overdrawn his disk
 virtual_overquota_bounce = yes
 ```
 
-Criar pasta sql em /etc/postfix/
+**Criar pasta sql em /etc/postfix/**
 
-Criar na pasta /etc/postfix/sql/:
+**Criar 07 arquivos na pasta /etc/postfix/sql/:**
+
 mysql_virtual_alias_maps.cf:
-
-```
 user = postfix
 password = password
 hosts = localhost
@@ -156,7 +155,7 @@ $CONF['admin_email'] = 'postmaster@gmail.com';
 no browser: http://45.55.221.141/pfadm/setup.php
 
 ```
-Change setup password
+**Change setup password**
 Setup password
 Setup password (again) 
 Generate hash password
@@ -226,15 +225,9 @@ ssl = yes
 ssl_cert = </etc/ssl/certs/ssl-cert-snakeoil.pem
 ssl_key = </etc/ssl/private/ssl-cert-snakeoil.key
 
-**Iptables port additions**
-sudo iptables -I INPUT 2 -p tcp --dport 587 -j ACCEPT
-sudo iptables -I INPUT 3 -p tcp --dport 110 -j ACCEPT
-sudo iptables -I INPUT 4 -p tcp --dport 143 -j ACCEPT
-sudo iptables -I INPUT 5 -p tcp --dport 993 -j ACCEPT
-sudo iptables -I INPUT 6 -p tcp --dport 995 -j ACCEPT
+**Dovecot *sql setup**
 
-sudo /etc/init.d/iptables save
-sudo /etc/init.d/iptables restart
+
 
 **Pastas e usuários**
 criar pastas para futuro usuários:
