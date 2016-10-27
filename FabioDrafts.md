@@ -252,7 +252,7 @@ sudo cp -r /etc/skel/Maildir /home/myuser/
 sudo chown -R myuser:usergroup /home/myuser/Maildir
 sudo chmod -R 700 /home/myuser/Maildir
 
-
+***************** insalar depois *******************
 **Dovecot quota**
 /etc/dovecot/conf.d/10-mail.conf:
 mail_plugins = quota
@@ -283,7 +283,7 @@ username_field = username
 **habilitar suporte a quota no Postfixadmin**
 /var/www/html/pfadm/config.inc.php:
 $CONF['new_quota_table'] = 'YES'
-
+**************************************************
 start dovecot:
 /etc/init.d/dovecot start
 
