@@ -137,6 +137,8 @@ mv postfixadmin-3.0 pfadm
 cd pfadm
 chmod -R 777 templates_c
 cp config.inc.php config.inc-sample.php
+chown postfix:postfix  /var/www/html/pfadm/
+chmod g+rwX  /var/www/html/pfadm/
 ```
 /var/www/pfadm/config.inc.php:
 ```php
