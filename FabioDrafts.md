@@ -226,6 +226,22 @@ ssl_cert = </etc/ssl/certs/ssl-cert-snakeoil.pem
 ssl_key = </etc/ssl/private/ssl-cert-snakeoil.key
 
 **Dovecot *sql setup**
+Criar no BD postfix:
+ CREATE TABLE users (
+     username VARCHAR(128) NOT NULL,
+     domain VARCHAR(128) NOT NULL,
+     password VARCHAR(64) NOT NULL,
+     home VARCHAR(255) NOT NULL,
+     uid INTEGER NOT NULL,
+     gid INTEGER NOT NULL,
+     active CHAR(1) DEFAULT 'Y' NOT NULL
+ );
+
+/etc/dovecot/dovecot-sql.conf
+connect = host=localhost dbname=postfix user=postfix password=senha
+driver = mysql
+default_pass_scheme = MD5-CRYPT
+
 
 
 
