@@ -53,6 +53,8 @@ virtual_mailbox_maps =
    proxy:mysql:/etc/postfix/sql/mysql_virtual_mailbox_maps.cf,
    proxy:mysql:/etc/postfix/sql/mysql_virtual_alias_domain_mailbox_maps.cf
 
+virtual_mailbox_base = /home/%u/Maildir
+
 // Additional for quota support
 virtual_create_maildirsize = yes
 virtual_mailbox_extended = yes
