@@ -41,7 +41,7 @@ Adicionar no arquivo /etc/postfix/main.cf:
 myshostname = nomedoservidor.dominio.com.br
 mydomain = dominio.com.br
 myorigin = $mydomain
-mydestination = localhost, localhost.$mydomain
+mydestination = $myhostname, localhost, localhost.$mydomain
 mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
 
 virtual_mailbox_domains = proxy:mysql:/etc/postfix/sql/mysql_virtual_domains_maps.cf
