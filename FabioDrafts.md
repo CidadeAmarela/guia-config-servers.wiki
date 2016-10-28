@@ -1,3 +1,10 @@
+# CRIAR GRUPOS E USUÁRIOS
+groupadd -g 200 postfix
+useradd -u 200 -d /dev/null -s /bin/false -g postfix postfix
+groupadd -g 201 postdrop
+groupadd -g 202 dovecot
+useradd -d /dev/null -s /bin/false -u 202 -g 202 dovecot
+
 # INSTALAÇÃO POSTIFIX
 `apt-get install postfix postfix-mysql`
 
@@ -65,6 +72,7 @@ virtual_overquota_bounce = yes
 ```
 
 **Criar pasta sql em /etc/postfix/**
+mkdir sql
 
 **Criar 07 arquivos na pasta /etc/postfix/sql/:**
 
@@ -74,7 +82,7 @@ password = password
 hosts = localhost
 dbname = postfix
 query = SELECT goto FROM alias WHERE address='%s' AND active = '1'
-// expansion_limit = 100
+// #expansion_limit = 100
 
 mysql_virtual_alias_domain_maps.cf:
 user = postfix
@@ -84,7 +92,7 @@ dbname = postfix
 query = SELECT goto FROM alias,alias_domain WHERE alias_domain.alias_domain = '%d' and alias.address = CONCAT('%u', '@', alias_domain.target_domain) AND alias.active = 1 AND alias_domain.active='1'
 
 mysql_virtual_alias_domain_catchall_maps.cf:
-// handles catch-all settings of target-domain
+// #handles catch-all settings of target-domain
 user = postfix
 password = password
 hosts = localhost
@@ -97,10 +105,10 @@ password = password
 hosts = localhost
 dbname = postfix
 query = SELECT domain FROM domain WHERE domain='%s' AND active = '1'
-// query = SELECT domain FROM domain WHERE domain='%s'
-// optional query to use when relaying for backup MX
-// query = SELECT domain FROM domain WHERE domain='%s' AND backupmx = '0' AND active = '1'
-// expansion_limit = 100
+// #query = SELECT domain FROM domain WHERE domain='%s'
+// #optional query to use when relaying for backup MX
+// #query = SELECT domain FROM domain WHERE domain='%s' AND backupmx = '0' AND active = '1'
+// #expansion_limit = 100
 
 mysql_virtual_mailbox_maps.cf:
 user = postfix
