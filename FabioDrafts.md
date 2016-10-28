@@ -15,7 +15,7 @@
 OBS: havendo necessidade, reconfigurar utilizando dpkg-reconfigure postfix.
 
 #INSTALAÇÃO MAIL-UTILS
-
+apt install mailutils
 ```sh
 # teste de envio do postfix
 echo "Teste de e-mail com postfix" | mail -s "Teste Postfix" voce@exemplo.com.br
