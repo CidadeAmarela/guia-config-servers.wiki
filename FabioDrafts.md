@@ -1,9 +1,11 @@
-# CRIAR GRUPOS E USUÁRIOS
+# CRIAR GRUPOS E USUÁRIOS - obs:rever permissões
 groupadd -g 200 postfix
 useradd -u 200 -d /dev/null -s /bin/false -g postfix postfix
 groupadd -g 201 postdrop
 groupadd -g 202 dovecot
 useradd -d /dev/null -s /bin/false -u 202 -g 202 dovecot
+groupadd -g 5000 vmail
+useradd -d /var/mail/vmail -s /bin/false -u 5000 -g 5000 vmail
 
 # INSTALAÇÃO POSTIFIX
 `apt-get install postfix postfix-mysql`
@@ -24,8 +26,27 @@ OBS: havendo necessidade, reconfigurar utilizando dpkg-reconfigure postfix.
 #INSTALAÇÃO MAIL-UTILS
 apt install mailutils
 ```sh
-# teste de envio do postfix
-echo "Teste de e-mail com postfix" | mail -s "Teste Postfix" voce@exemplo.com.br
+**teste de envio do postfix**
+echo "Teste de e-mail com postfix" | mail -s "Teste Postfix" email@dominio.com
+
+**teste de envio do postfix**
+telnet localhost 25
+ehlo email.dominio.com ESMTP
+250-mail.exemplo.com
+250-PIPELINING
+250-SIZE 40000000
+250-ETRN
+250-STARTTLS
+250-ENHANCEDSTATUSCODES
+250-8BITMIME
+250 DSN
+quit
+221 2.0.0 Bye
+Connection closed by foreign host.
+
+**verificar certificado STARTTLS**
+openssl s_client -starttls smtp -connect localhost:25 -quiet
+
 ```
 
 # CONFIGURAÇÃO POSTFIX
@@ -60,7 +81,7 @@ virtual_mailbox_maps =
    proxy:mysql:/etc/postfix/sql/mysql_virtual_mailbox_maps.cf,
    proxy:mysql:/etc/postfix/sql/mysql_virtual_alias_domain_mailbox_maps.cf
 
-virtual_mailbox_base = /home/%u/Maildir
+virtual_mailbox_base = /var/mail/vmail
 
 // Additional for quota support
 virtual_create_maildirsize = yes
@@ -116,7 +137,7 @@ password = password
 hosts = localhost
 dbname = postfix
 query = SELECT maildir FROM mailbox WHERE username='%s' AND active = '1'
-// expansion_limit = 100
+// #expansion_limit = 100
 
 mysql_virtual_alias_domain_mailbox_maps.cf:
 user = postfix
@@ -198,15 +219,17 @@ sudo apt-get install dovecot-imapd dovecot-pop3d dovecot-lmtpd dovecot-mysql
 /etc/dovecot/dovecot.conf
 adicionar:
 protocols = pop3 imap lmtp
-mail_location = maildir:/home/%u/Maildir
 
 /etc/dovecot/conf.d/10-mail.conf
 comentar a linha:
 mail_location = mbox:~/mail:INBOX=/var/mail/%u
 adicionar a linha:
 mail_location = maildir:~/Maildir
+mail_location = maildir:/var/mail/vmail/%u/
+
 
 /etc/dovecot/conf.d/10-auth.conf
+disable_plaintext_auth = no
 auth_mechanisms = plain login
 
 /etc/dovecot/conf.d/20-pop3.conf
@@ -239,12 +262,12 @@ ssl_key = </etc/ssl/private/ssl-cert-snakeoil.key
 
 **Dovecot *sql setup**
 /etc/dovecot/dovecot-sql.conf.ext
-connect = host=localhost dbname=postfix user=postfix password=senha
 driver = mysql
+connect = host=localhost dbname=postfix user=postfix password=senha
 default_pass_scheme = MD5-CRYPT
 user_query = SELECT maildir, 1001 AS uid, 1001 AS gid FROM mailbox WHERE username = '%u' AND active='1'
 password_query = SELECT username AS user,password FROM mailbox WHERE username = '%u' AND active='1'
-user_query = SELECT CONCAT('/home/%u/Maildir/', maildir) AS home, 1001 AS uid, 1001 AS gid, 
+user_query = SELECT CONCAT('/var/mail/vmail/', maildir) AS home, 1001 AS uid, 1001 AS gid, 
 	CONCAT('*:bytes=', quota) AS quota_rule FROM mailbox WHERE username = '%u' AND active='1'
 
 **Pastas e usuários**
@@ -260,7 +283,7 @@ sudo cp -r /etc/skel/Maildir /home/myuser/
 sudo chown -R myuser:usergroup /home/myuser/Maildir
 sudo chmod -R 700 /home/myuser/Maildir
 
-***************** insalar depois *******************
+***************** instalar quota depois *******************
 **Dovecot quota**
 /etc/dovecot/conf.d/10-mail.conf:
 mail_plugins = quota
@@ -301,7 +324,7 @@ dovecot -n
 telnet localhost pop3
 telnet localhost imap2
 
-openssl s_client -connect mail.domain.ext:993
+openssl s_client -connect mail.domain.com:993
 A1 LOGIN username password
 A2 LIST "" "*"
 A3 EXAMINE INBOX
