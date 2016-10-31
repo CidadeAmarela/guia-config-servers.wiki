@@ -72,7 +72,7 @@ myorigin = $mydomain
 mydestination = $myhostname, localhost, localhost.$mydomain
 mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
 
-virtual_mailbox_domains = proxy:mysql:/etc/postfix/sql/mysql_virtual_domains_maps.cf
+virtual_mailbox_domains = proxy:mysql:/etc/postfix/sql/mysql_virtual_domains_maps.cfcd /home
 virtual_alias_maps =
    proxy:mysql:/etc/postfix/sql/mysql_virtual_alias_maps.cf,
    proxy:mysql:/etc/postfix/sql/mysql_virtual_alias_domain_maps.cf,
@@ -169,7 +169,7 @@ cd pfadm
 chmod -R 777 templates_c
 cp config.inc.php config.inc-sample.php
 chown postfix:postfix  /var/www/html/pfadm/
-chmod g+rwX  /var/www/html/pfadm/
+chmod g+rwx  /var/www/html/pfadm/
 ```
 /var/www/pfadm/config.inc.php:
 ```php
@@ -224,12 +224,10 @@ protocols = pop3 imap lmtp
 comentar a linha:
 mail_location = mbox:~/mail:INBOX=/var/mail/%u
 adicionar a linha:
-mail_location = maildir:~/Maildir
-mail_location = maildir:/var/mail/vmail/%u/
-
+mail_location = maildir:/var/mail/vmail/%d/%n
 
 /etc/dovecot/conf.d/10-auth.conf
-disable_plaintext_auth = no
+disable_plaintext_auth = yes
 auth_mechanisms = plain login
 
 /etc/dovecot/conf.d/20-pop3.conf
@@ -282,6 +280,10 @@ e pastas para usuários existentes:
 sudo cp -r /etc/skel/Maildir /home/myuser/
 sudo chown -R myuser:usergroup /home/myuser/Maildir
 sudo chmod -R 700 /home/myuser/Maildir
+
+**Permissões**
+chown -R vmail:vmail /var/mail/vmail
+chmod u+w /var/mail/vmail
 
 ***************** instalar quota depois *******************
 **Dovecot quota**
