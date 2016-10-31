@@ -212,7 +212,7 @@ _Virtual alias domain_:
 * http://www.postfix.org/postconf.5.html#virtual_alias_domains
 
 # INSTALAÇÃO DOVECOT
-sudo apt-get install dovecot-imapd dovecot-pop3d dovecot-lmtpd dovecot-mysql
+sudo apt-get install dovecot-core dovecot-imapd dovecot-pop3d dovecot-lmtpd dovecot-mysql
 
 **CONFIGURAÇÃO**
 
