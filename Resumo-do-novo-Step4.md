@@ -21,7 +21,7 @@ Depois retomar a **renovação** indicada no [digitalocean.com/tutorials/how-to]
 
 NOTA: além da renovação a cada 60 dias, pode ser necessário adicionar mais dominios, o que demanda revogar o certificado vigente, substituindo-o por um novo com todos os dominios... Ver `letsencrypt revoke --cert-path /caminho/do/seusite-cert.pem` e coisas similares.
 
-## ops ...
+## Ops
 
 Melhor é seguir passo-a-passo o que é dito aqui nesse link: https://ubuntu101.co.za/ssl/postfix-and-dovecot-on-ubuntu-with-a-lets-encrypt-ssl-certificate/
 
