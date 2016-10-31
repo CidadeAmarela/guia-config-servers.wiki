@@ -44,4 +44,5 @@ Em seguida: `nano /etc/dovecot/conf.d/10-mail.conf`... e
 nano /etc/dovecot/conf.d/10-auth.conf
 nano /etc/dovecot/conf.d/auth-passwdfile.conf.ext
 nano /etc/dovecot/dovecot-users
+nano /etc/dovecot/conf.d/10-ssl.conf
 ```
