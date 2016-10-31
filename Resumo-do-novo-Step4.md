@@ -39,5 +39,9 @@ nano /etc/postfix/master.cf
 ```
 PS: verificacao dos protocolos com   `ls -l /usr/share/dovecot/protocols.d`.
 
-Em seguida: `nano /etc/dovecot/conf.d/10-mail.conf`
-
+Em seguida: `nano /etc/dovecot/conf.d/10-mail.conf`... e 
+```ssh
+nano /etc/dovecot/conf.d/10-auth.conf
+nano /etc/dovecot/conf.d/auth-passwdfile.conf.ext
+nano /etc/dovecot/dovecot-users
+```
