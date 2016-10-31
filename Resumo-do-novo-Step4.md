@@ -1,0 +1,43 @@
+
+
+Depois do step3, é oportuno criar e testar os certificados SSL.
+
+## Criando SSL com letsencrypt
+
+Instrucoes deste [digitalocean.com/tutorials/how-to](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04), resumo em linhas de comando já configurando:
+
+```sh
+apt-get install python-letsencrypt-apache
+
+# faz um certificado só para todos: 
+letsencrypt --apache -d yellowtown.org -d www.yellowtown.org -d wiki.yellowtown.org -d atarica.com.br -d www.atarica.com.br -d fabrincantes.com -d www.fabrincantes.com -d redemocracia.com.br -d www.redemocracia.com.br -d redemocratizando.com.br -d www.redemocratizando.com.br -d wiki-do-mei.org -d www.wiki-do-mei.org -d zenzemar.com.br -d www.zenzemar.com.br
+```
+
+Em seguida testar os sites no HTTPS...
+
+Mas, como é esperado também usar o **SSL no Postfix e Dovecot**, algumas configurações mais são necessárias: [ver estas dicas da  [docker-mailserver/wiki/Configure-SSL](https://github.com/tomav/docker-mailserver/wiki/Configure-SSL#lets-encrypt-recommended).
+
+Depois retomar a **renovação** indicada no [digitalocean.com/tutorials/how-to](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04).
+
+NOTA: além da renovação a cada 60 dias, pode ser necessário adicionar mais dominios, o que demanda revogar o certificado vigente, substituindo-o por um novo com todos os dominios... Ver `letsencrypt revoke --cert-path /caminho/do/seusite-cert.pem` e coisas similares.
+
+## Enfim, Postfix (antigo step4) 
+
+```ssh
+apt-get install postfix postfix-mysql
+apt install mailutils
+```
+...
+
+`apt-get install dovecot-core dovecot-imapd dovecot-pop3d dovecot-lmtpd dovecot-mysql`
+
+... Configurações:
+```ssh
+nano /etc/postfix/main.cf
+nano /etc/postfix/virtual_mailbox_domains
+nano /etc/postfix/master.cf
+```
+PS: verificacao dos protocolos com   `ls -l /usr/share/dovecot/protocols.d`.
+
+Em seguida: `nano /etc/dovecot/conf.d/10-mail.conf`
+
