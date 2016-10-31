@@ -285,6 +285,11 @@ sudo chmod -R 700 /home/myuser/Maildir
 chown -R vmail:vmail /var/mail/vmail
 chmod u+w /var/mail/vmail
 
+chown -R vmail:dovecot /etc/dovecot
+chmod -R o-rwx /etc/dovecot
+
+chmod -R o-rwx /etc/postfix
+
 ***************** instalar quota depois *******************
 **Dovecot quota**
 /etc/dovecot/conf.d/10-mail.conf:
