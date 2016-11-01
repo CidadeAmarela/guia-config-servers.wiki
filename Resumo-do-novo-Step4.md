@@ -52,3 +52,7 @@ nano /etc/dovecot/conf.d/auth-passwdfile.conf.ext
 nano /etc/dovecot/dovecot-users
 nano /etc/dovecot/conf.d/10-ssl.conf
 ```
+
+NÃO ESQUECER `chmod` e `chown` para os arquivos editados!
+
+Uma referência concisa e importante é [ubuntu.com/community/Dovecot](https://help.ubuntu.com/community/Dovecot).
