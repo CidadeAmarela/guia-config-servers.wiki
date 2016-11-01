@@ -15,17 +15,12 @@ letsencrypt --apache -d yellowtown.org -d www.yellowtown.org -d wiki.yellowtown.
 
 Em seguida testar os sites no HTTPS...
 
-Mas, como é esperado também usar o **SSL no Postfix e Dovecot**, algumas configurações mais são necessárias: [ver estas dicas da  [docker-mailserver/wiki/Configure-SSL](https://github.com/tomav/docker-mailserver/wiki/Configure-SSL#lets-encrypt-recommended).
+Mas, como é esperado também usar o **SSL no Postfix e Dovecot**, algumas configurações podem ser necessárias: conferir se realmente não precisa de mais nada...[conferir nesta discussão community.letsencrypt](https://community.letsencrypt.org/t/using-le-with-postfix-dovecot-pop3-ssl/10289/4).
+Refs talvez inuteis:  [docker-mailserver/wiki/Configure-SSL](https://github.com/tomav/docker-mailserver/wiki/Configure-SSL#lets-encrypt-recommended), [processo arcaico com certbot manual](https://ubuntu101.co.za/ssl/postfix-and-dovecot-on-ubuntu-with-a-lets-encrypt-ssl-certificate).
 
 Depois retomar a **renovação** indicada no [digitalocean.com/tutorials/how-to](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04).
 
 NOTA: além da renovação a cada 60 dias, pode ser necessário adicionar mais dominios, o que demanda revogar o certificado vigente, substituindo-o por um novo com todos os dominios... Ver `letsencrypt revoke --cert-path /caminho/do/seusite-cert.pem` e coisas similares.
-
-## Ops
-
-Melhor é seguir passo-a-passo o que é dito aqui nesse link: https://ubuntu101.co.za/ssl/postfix-and-dovecot-on-ubuntu-with-a-lets-encrypt-ssl-certificate/
-
-PS: talvez algo mais para [testar aqui](https://community.letsencrypt.org/t/using-le-with-postfix-dovecot-pop3-ssl/10289/4).
 
 ## Enfim, Postfix (antigo step4) 
 
