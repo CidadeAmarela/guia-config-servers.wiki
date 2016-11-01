@@ -12,15 +12,17 @@ apt-get install python-letsencrypt-apache
 # faz um certificado só para todos: 
 letsencrypt --apache -d yellowtown.org -d www.yellowtown.org -d wiki.yellowtown.org -d atarica.com.br -d www.atarica.com.br -d fabrincantes.com -d www.fabrincantes.com -d redemocracia.com.br -d www.redemocracia.com.br -d redemocratizando.com.br -d www.redemocratizando.com.br -d wiki-do-mei.org -d www.wiki-do-mei.org -d zenzemar.com.br -d www.zenzemar.com.br
 ```
+Depois de ter feito o primeiro, se aparecerem novos domínios ou subdomínios, acrescentar  `--expand`
 
-Em seguida testar os sites no HTTPS...
+Em seguida testar os sites no HTTPS, e por fim certificar uma amostra deles com [ssllabs.com/ssltest](https://www.ssllabs.com/ssltest), por exemplo [com yellowtown.org](https://www.ssllabs.com/ssltest/analyze.html?d=yellowtown.org).
 
-Mas, como é esperado também usar o **SSL no Postfix e Dovecot**, algumas configurações podem ser necessárias: conferir se realmente não precisa de mais nada...[conferir nesta discussão community.letsencrypt](https://community.letsencrypt.org/t/using-le-with-postfix-dovecot-pop3-ssl/10289/4).
-Refs talvez inuteis:  [docker-mailserver/wiki/Configure-SSL](https://github.com/tomav/docker-mailserver/wiki/Configure-SSL#lets-encrypt-recommended), [processo arcaico com certbot manual](https://ubuntu101.co.za/ssl/postfix-and-dovecot-on-ubuntu-with-a-lets-encrypt-ssl-certificate).
+Como é esperado também usar o **SSL no Postfix e Dovecot**, fica a dúvida se precisa de algo mais além do `--apache`: não (!), é apenas isso mesmo. 
+
+PS: na dúvida confira discussões da *community.letsencrypt* ([exemplo](https://community.letsencrypt.org/t/using-le-with-postfix-dovecot-pop3-ssl/10289/4), e experiências similares &mdash; vários exemplos como  [docker-mailserver/wiki/Configure-SSL](https://github.com/tomav/docker-mailserver/wiki/Configure-SSL#lets-encrypt-recommended), [processo arcaico com certbot manual](https://ubuntu101.co.za/ssl/postfix-and-dovecot-on-ubuntu-with-a-lets-encrypt-ssl-certificate), etc. Mas já atestamos que são inúteis.
 
 Depois retomar a **renovação** indicada no [digitalocean.com/tutorials/how-to](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04).
 
-NOTA: além da renovação a cada 60 dias, pode ser necessário adicionar mais dominios, o que demanda revogar o certificado vigente, substituindo-o por um novo com todos os dominios... Ver `letsencrypt revoke --cert-path /caminho/do/seusite-cert.pem` e coisas similares.
+NOTA: não usar `revoke`, exceto com plena confiança do que faz  `letsencrypt revoke --cert-path /caminho/do/seusite-cert.pem`, pois ele tira o certificado do ar, e não é preciso na expanção nem na substituição de domínios ou subdomínios.
 
 ## Enfim, Postfix (antigo step4) 
 
