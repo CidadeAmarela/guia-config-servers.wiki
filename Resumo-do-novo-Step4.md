@@ -54,11 +54,15 @@ NÃO ESQUECER `chmod` e `chown` para os arquivos editados!
 
 Parece que funciona o seguinte:
 ```
-chown -R dovecot:dovecot /etc/dovecot/
+chown -R postfix:postfix /etc/postfix/
+find /etc/postfix/ -type d -exec chmod 755 {} \;
+find /etc/postfix/ -type f -exec chmod 0600 {} \;
+
 chown -R vmail:vmail /var/mail/
 find /var/mail/ -type f -exec chmod 0600 {} \;
+
+chown -R dovecot:dovecot /etc/dovecot/
 find /etc/dovecot -type d -exec chmod 755 {} \;
 ```
-
 
 Uma referência concisa e importante é [ubuntu.com/community/Dovecot](https://help.ubuntu.com/community/Dovecot).
