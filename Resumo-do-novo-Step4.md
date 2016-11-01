@@ -55,4 +55,13 @@ nano /etc/dovecot/conf.d/10-ssl.conf
 
 NÃO ESQUECER `chmod` e `chown` para os arquivos editados!
 
+Parece que funciona o seguinte:
+```
+chown -R dovecot:dovecot /etc/dovecot/
+chown -R dovecot:dovecot /etc/dovecot/
+find /var/mail/ -type f -exec chmod 0600 {} \;
+find /etc/dovecot -type d -exec chmod 755 {} \;
+```
+
+
 Uma referência concisa e importante é [ubuntu.com/community/Dovecot](https://help.ubuntu.com/community/Dovecot).
