@@ -63,6 +63,8 @@ find /var/mail/ -type f -exec chmod 0600 {} \; # aqui 600 foi o recomendado
 
 chown -R dovecot:dovecot /etc/dovecot/
 find /etc/dovecot -type d -exec chmod 755 {} \;
+chgrp vmail /etc/dovecot/dovecot.conf
+
 ```
 
 Uma referência concisa e importante é [ubuntu.com/community/Dovecot](https://help.ubuntu.com/community/Dovecot).
