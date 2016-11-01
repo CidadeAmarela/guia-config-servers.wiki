@@ -14,7 +14,7 @@ letsencrypt --apache -d yellowtown.org -d www.yellowtown.org -d wiki.yellowtown.
 ```
 Depois de ter feito o primeiro, se aparecerem novos domínios ou subdomínios, acrescentar  `--expand`
 
-Em seguida testar os sites no HTTPS, e por fim certificar uma amostra deles com [ssllabs.com/ssltest](https://www.ssllabs.com/ssltest), por exemplo [com yellowtown.org](https://www.ssllabs.com/ssltest/analyze.html?d=yellowtown.org).
+Em seguida testar os sites no HTTPS, e por fim certificar uma amostra deles com [ssllabs.com/ssltest](https://www.ssllabs.com/ssltest), por exemplo [ssltest com yellowtown.org](https://www.ssllabs.com/ssltest/analyze.html?d=yellowtown.org).
 
 Como é esperado também usar o **SSL no Postfix e Dovecot**, fica a dúvida se precisa de algo mais além do `--apache`: não (!), é apenas isso mesmo. 
 
