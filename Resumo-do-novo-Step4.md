@@ -56,10 +56,10 @@ Parece que funciona o seguinte:
 ```
 chown -R postfix:postfix /etc/postfix/
 find /etc/postfix/ -type d -exec chmod 755 {} \;
-find /etc/postfix/ -type f -exec chmod 0600 {} \;
+find /etc/postfix/ -type f -exec chmod 644 {} \; # ou 0600 
 
 chown -R vmail:vmail /var/mail/
-find /var/mail/ -type f -exec chmod 0600 {} \;
+find /var/mail/ -type f -exec chmod 0600 {} \; # aqui 600 foi o recomendado
 
 chown -R dovecot:dovecot /etc/dovecot/
 find /etc/dovecot -type d -exec chmod 755 {} \;
