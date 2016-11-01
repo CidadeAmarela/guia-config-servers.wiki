@@ -58,7 +58,7 @@ NÃO ESQUECER `chmod` e `chown` para os arquivos editados!
 Parece que funciona o seguinte:
 ```
 chown -R dovecot:dovecot /etc/dovecot/
-chown -R dovecot:dovecot /etc/dovecot/
+chown -R vmail:vmail /var/mail/
 find /var/mail/ -type f -exec chmod 0600 {} \;
 find /etc/dovecot -type d -exec chmod 755 {} \;
 ```
