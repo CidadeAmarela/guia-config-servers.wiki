@@ -18,9 +18,9 @@ Em seguida testar os sites no HTTPS, e por fim certificar uma amostra deles com 
 
 Como é esperado também usar o **SSL no Postfix e Dovecot**, fica a dúvida se precisa de algo mais além do `--apache`: não (!), é apenas isso mesmo. 
 
-PS: na dúvida confira discussões da *community.letsencrypt* ([exemplo](https://community.letsencrypt.org/t/using-le-with-postfix-dovecot-pop3-ssl/10289/4), e experiências similares &mdash; vários exemplos como  [docker-mailserver/wiki/Configure-SSL](https://github.com/tomav/docker-mailserver/wiki/Configure-SSL#lets-encrypt-recommended), [processo arcaico com certbot manual](https://ubuntu101.co.za/ssl/postfix-and-dovecot-on-ubuntu-with-a-lets-encrypt-ssl-certificate), etc. Mas já atestamos que são inúteis.
+PS: na dúvida confira discussões da *community.letsencrypt* ([exemplo](https://community.letsencrypt.org/t/using-le-with-postfix-dovecot-pop3-ssl/10289/4)), e experiências similares &mdash; vários exemplos como  [docker-mailserver/wiki/Configure-SSL](https://github.com/tomav/docker-mailserver/wiki/Configure-SSL#lets-encrypt-recommended), [processo arcaico com certbot manual](https://ubuntu101.co.za/ssl/postfix-and-dovecot-on-ubuntu-with-a-lets-encrypt-ssl-certificate), etc. Mas já atestamos que são inúteis.
 
-Depois retomar a **renovação** indicada no [digitalocean.com/tutorials/how-to](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04).
+Depois lembre-se retomar a **renovação** indicada no [digitalocean.com/tutorials/how-to](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04): temos um `crontab` para ser preparado e testado.
 
 NOTA: não usar `revoke`, exceto com plena confiança do que faz  `letsencrypt revoke --cert-path /caminho/do/seusite-cert.pem`, pois ele tira o certificado do ar, e não é preciso na expanção nem na substituição de domínios ou subdomínios.
 
