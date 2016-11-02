@@ -12,3 +12,12 @@ Objetivos dos dados ou metadados, sistemáticos ou amostrais obtidos:
 * monitorar as horas trabalhadas (para fins de transparência e auditoria dos recursos humanos);
 * dispor de dados para avaliar custo/beneficio nos diversos serviços técnicos prestados.
 
+## Mode de operação 
+
+Além da [obrigação de uso recursos de autenticação seguros fixados pela ESPEC1](https://github.com/CidadeAmarela/guia-config-servers/blob/master/SPEC1_requisitosGerais.md), cada técnico administrador (usuário DigitalOcean de conta em Droplet da CidadeAmarela)  deve documentar para o Conselho Gestor:
+* a máquina (endereço MAC) 
+* os locais de uso com respectiva indicação de fornecedor de banda internet (ex. casa NET Virtua, escritório VIVO)
+
+preencher os dados acima, confirmando horários e IPs em que esteve conectado.
+
+
