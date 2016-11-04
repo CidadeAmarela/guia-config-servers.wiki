@@ -2,14 +2,14 @@ Para reforçar a segurança do SSH é necessário criar uma chave. A forma mais 
 
  1. verificar se existe chave: <br/>`$ ls -al ~/.ssh`
 
- 2. gerar chave no diretório `/home/demo/.ssh/id_rsa`,  <br/>`$ ssh-keygen -t rsa -b 4096 -C "your_email@example.com"`
+ 2. gerar chave no diretório `/home/user/.ssh/id_rsa`,  <br/>`$ ssh-keygen -t rsa -b 4096 -C "your_email@example.com"`
 
- 3. copiar a chave pública para o servidor: <br/>`$ at ~/.ssh/id_rsa.pub | ssh username@remote_host "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"`
+ 3. copiar a chave pública para o servidor: <br/>`$ cat ~/.ssh/id_rsa.pub | ssh username@remote_host "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"`
 
  4. editar ssh config.: <br/>`$ sudo nano /etc/ssh/sshd_config` e responder na interface,
   - PermitRootLogin no
   - PasswordAuthentication no
-  - AllowUsers fabio peter
+  - AllowUsers user1 user2
 
  5. `$ sudo service sshd restart`
 
