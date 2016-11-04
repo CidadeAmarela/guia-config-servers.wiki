@@ -186,3 +186,37 @@ virtual_mailbox_domains = mysql:/etc/postfix/mysql-virtual-mailbox-domains.cf
 virtual_mailbox_maps = mysql:/etc/postfix/mysql-virtual-mailbox-maps.cf
 virtual_alias_maps = mysql:/etc/postfix/mysql-virtual-alias-maps.cf,
         mysql:/etc/postfix/mysql-virtual-email2email.cf
+
+**/etc/postfix/mysql-virtual-mailbox-domains.cf:**
+user = postfix
+password = password
+hosts = 127.0.0.1
+dbname = postfix
+query = SELECT 1 FROM virtual_domains WHERE name='%s'
+
+
+**/etc/postfix/mysql-virtual-mailbox-maps.cf:**
+user = postfix
+password = password
+hosts = 127.0.0.1
+dbname = postfix
+query = SELECT 1 FROM virtual_users WHERE email='%s'
+
+
+**/etc/postfix/mysql-virtual-alias-maps.cf:**
+user = postfix
+password = password
+hosts = 127.0.0.1
+dbname = postfix
+query = SELECT destination FROM virtual_aliases WHERE source='%s'
+
+
+**/etc/postfix/mysql-virtual-email2email.cf:**
+user = postfix
+password = password
+hosts = 127.0.0.1
+dbname = postfix
+query = SELECT email FROM virtual_users WHERE email='%s'
+
+$ sudo service postfix restart
+
