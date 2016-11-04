@@ -160,3 +160,29 @@ $ apt-get install postfix postfix-mysql
 10º tela interativa = all
 
 OBS: havendo necessidade, reconfigurar utilizando dpkg-reconfigure postfix.
+
+
+**arquivo /etc/postfix/main.cf:**
+myshostname = mail.dominio.com
+mydomain = dominio.com
+myorigin = /etc/mailname
+mydestination = $myhostname, localhost, localhost.$mydomain
+mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
+# TLS parameters
+smtpd_tls_cert_file=/etc/letsencrypt/live/dominio.com/fullchain.pem
+smtpd_tls_key_file=/etc/letsencrypt/live/dominio.com/privkey.pem
+smtpd_use_tls=yes
+smtpd_tls_auth_only = yes
+smtpd_tls_session_cache_database = btree:${data_directory}/smtpd_scache
+smtp_tls_session_cache_database = btree:${data_directory}/smtp_scache
+#Handing off local delivery to Dovecot's LMTP
+virtual_transport = lmtp:unix:private/dovecot-lmtp
+#Enabling SMTP for authenticated users, and handing off authentication to Dovecot
+smtpd_sasl_type = dovecot
+smtpd_sasl_path = private/auth
+smtpd_sasl_auth_enable = yes
+#Virtual domains, users, and aliases
+virtual_mailbox_domains = mysql:/etc/postfix/mysql-virtual-mailbox-domains.cf
+virtual_mailbox_maps = mysql:/etc/postfix/mysql-virtual-mailbox-maps.cf
+virtual_alias_maps = mysql:/etc/postfix/mysql-virtual-alias-maps.cf,
+        mysql:/etc/postfix/mysql-virtual-email2email.cf
