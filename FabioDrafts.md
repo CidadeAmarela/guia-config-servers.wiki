@@ -298,3 +298,33 @@ service auth-worker {
   # $default_internal_user.
   user = vmail
 }
+
+
+**arquivo /etc/dovecot/conf.d/10-auth.conf:**
+disable_plaintext_auth = yes // TLS/SSL encriptação para autenticação
+auth_mechanisms = plain login // formato do password
+Comentar:
+#!include auth-system.conf.ext // usuários do sistema -> /etc/passwd
+Descomentar:
+!include auth-sql.conf.ext
+
+
+**arquivo /etc/dovecot/conf.d/auth-sql.conf.ext:**
+passdb {
+  driver = sql
+  args = /etc/dovecot/dovecot-sql.conf.ext
+}
+userdb {
+  driver = static
+  args = uid=vmail gid=vmail home=/var/mail/vhosts/%d/%n
+}
+
+
+**arquivo /etc/dovecot/dovecot-sql.conf.ext:**
+driver = mysql
+connect = host=localhost dbname=postfix user=postfix password=senha
+default_pass_scheme = SHA512-CRYPT
+password_query = SELECT email as user, password FROM virtual_users WHERE email='%u';
+
+$ chown -R vmail:dovecot /etc/dovecot
+$ chmod -R o-rwx /etc/dovecot
