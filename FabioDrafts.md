@@ -328,3 +328,11 @@ password_query = SELECT email as user, password FROM virtual_users WHERE email='
 
 $ chown -R vmail:dovecot /etc/dovecot
 $ chmod -R o-rwx /etc/dovecot
+
+**arquivo /etc/dovecot/conf.d/10-ssl.conf:**
+ssl = required
+ssl_cert = </etc/letsencrypt/live/dominio.com/fullchain.pem
+ssl_key = </etc/letsencrypt/live/dominio.com/privkey.pem
+
+
+$ sudo service dovecot restart
