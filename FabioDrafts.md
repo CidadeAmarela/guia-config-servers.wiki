@@ -4,8 +4,8 @@ Guia de instalação Email Server
 letsencrypt
 $ sudo apt-get update
 $ sudo apt-get install python-letsencrypt-apache
-$ sudo letsencrypt --apache -d dominio.com -d www.dominio.com  // multiplo dominio
-https://www.ssllabs.com/ssltest/analyze.html?d=dominio.com&latest // testar
+$ sudo letsencrypt --apache -d dominio.com -d www.dominio.com
+https://www.ssllabs.com/ssltest/analyze.html?d=dominio.com&latest
 
 
 
@@ -82,7 +82,7 @@ $ apt-get install postfix postfix-mysql
 9º tela interativa = +
 10º tela interativa = all
 
-OBS: havendo necessidade, reconfigurar utilizando dpkg-reconfigure postfix.
+**OBS: havendo necessidade, reconfigurar utilizando dpkg-reconfigure postfix.**
 
 
 **arquivo /etc/postfix/main.cf:**
@@ -163,19 +163,19 @@ descomentar:
 !include_try local.conf
 
 
-$ ls -l /usr/share/dovecot/protocols.d // verificar protocolos imapd lmtp pop3d
+$ ls -l /usr/share/dovecot/protocols.d
 
 
 **arquivo /etc/dovecot/conf.d/10-mail.conf:**
-mail_location = maildir:/var/mail/vhosts/%d/%n // /var/mail/vhosts/dominio.com/mailuser/
+mail_location = maildir:/var/mail/vhosts/%d/%n
 mail_privileged_group = mail
 
 
-$ ls -ld /var/mail // verificar permissão
-$ mkdir /var/mail/vhosts/dominio.com  // pasta para armazenar emails
+$ ls -ld /var/mail
+$ mkdir /var/mail/vhosts/dominio.com
 $ groupadd -g 5000 vmail
 $ useradd -g vmail -u 5000 vmail -d /var/mail
-$ chown -R vmail:vmail /var/mail // trocar proprietário
+$ chown -R vmail:vmail /var/mail
 
 
 **arquivo /etc/dovecot/conf.d/10-master.conf:**
@@ -224,10 +224,10 @@ service auth-worker {
 
 
 **arquivo /etc/dovecot/conf.d/10-auth.conf:**
-disable_plaintext_auth = yes // TLS/SSL encriptação para autenticação
-auth_mechanisms = plain login // formato do password
+disable_plaintext_auth = yes
+auth_mechanisms = plain login
 Comentar:
-#!include auth-system.conf.ext // usuários do sistema -> /etc/passwd
+#!include auth-system.conf.ext
 Descomentar:
 !include auth-sql.conf.ext
 
@@ -286,21 +286,21 @@ $ cp /etc/dovecot/conf.d/10-ssl.conf /etc/dovecot/conf.d/10-ssl.conf.orig
 
 **MX**
 Find the MX (mail exchange) server (exemplo: amazon)
-$ dig MX amazon.com +short // 5 amazon-smtp.amazon.com.
+$ dig MX amazon.com +short
 Find the ip address of the mx server
-$ dig amazon-smtp.amazon.com +short // 207.171.184.25
+$ dig amazon-smtp.amazon.com +short
+
 **LOG**
 $ /var/log/mail.log
 
 **COMANDOS**
-$ postconf // is the tool to peek inside the configurations of Postfix. It lists out everything in a name=value format linewise. So use the grep command to find whatever needed.
 $ dovecot -n
 $ ps -A | grep dovecot
 $ systemctl status dovecot.service
 $ doveadm user email1@dominio.com
 
 **MAILUTILS**
-$ echo "Teste de e-mail com postfix" | mail -s "Teste Postfix" user@dominio.com // teste de envio do postfix
+$ echo "Teste de e-mail com postfix" | mail -s "Teste Postfix" user@dominio.com
 
 **PORTAS**
 $ netstat -ltnp
@@ -308,7 +308,7 @@ $ telnet localhost 25 (465, 587, 993, 995)
 ehlo email.dominio.com ESMTP
 
 **PROTOCOLOS**
-$ ls -l /usr/share/dovecot/protocols.d // imapd lmtp pop3d
+$ ls -l /usr/share/dovecot/protocols.d
 $ telnet localhost pop3
 $ telnet localhost imap2
 $ openssl s_client -starttls smtp -connect localhost:25 -quiet
