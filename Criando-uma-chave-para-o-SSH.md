@@ -1,4 +1,4 @@
-Para reforçar a segurança do SSH é necessário criar uma chave. A forma mais simples é descrita [neste tutorial Digitalocean](https://www.digitalocean.com/community/tutorials/ssh-essentials-working-with-ssh-servers-clients-and-keys) ou no [ótimo tutorial do Github](https://help.github.com/articles/generating-an-ssh-key/), que pode ser resumida nos seguintes passos:
+Para reforçar a segurança do SSH é necessário criar uma chave. A forma mais simples é descrita [neste tutorial Digitalocean](https://www.digitalocean.com/community/tutorials/ssh-essentials-working-with-ssh-servers-clients-and-keys) (ou [mais superficialmente neste](https://help.github.com/articles/generating-an-ssh-key/)), que pode ser resumida nos seguintes passos:
 
  1. verificar se existe chave: <br/>`$ ls -al ~/.ssh`
 
