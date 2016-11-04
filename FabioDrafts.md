@@ -35,6 +35,7 @@ $ cp /etc/dovecot/conf.d/10-master.conf /etc/dovecot/conf.d/10-master.conf.orig
 $ cp /etc/dovecot/conf.d/10-ssl.conf /etc/dovecot/conf.d/10-ssl.conf.orig
 
 # VERIFICAÇÕES
+
 **MX**
 Find the MX (mail exchange) server (exemplo: amazon)
 $ dig MX amazon.com +short // 5 amazon-smtp.amazon.com.
@@ -42,18 +43,22 @@ Find the ip address of the mx server
 $ dig amazon-smtp.amazon.com +short // 207.171.184.25
 **LOG**
 $ /var/log/mail.log
+
 **COMANDOS**
 $ postconf // is the tool to peek inside the configurations of Postfix. It lists out everything in a name=value format linewise. So use the grep command to find whatever needed.
 $ dovecot -n
 $ ps -A | grep dovecot
 $ systemctl status dovecot.service
 $ doveadm user email1@dominio.com
+
 **MAILUTILS**
 $ echo "Teste de e-mail com postfix" | mail -s "Teste Postfix" user@dominio.com // teste de envio do postfix
+
 **PORTAS**
 $ netstat -ltnp
 $ telnet localhost 25 (465, 587, 993, 995)
 ehlo email.dominio.com ESMTP
+
 **PROTOCOLOS**
 $ ls -l /usr/share/dovecot/protocols.d // imapd lmtp pop3d
 $ telnet localhost pop3
@@ -77,5 +82,6 @@ netcat mail.dominio.com 143
 a login fmaster password
 a OK LOGIN Ok.
 a logout
+
 **SSL**
 https://www.sslshopper.com/ssl-checker.html
