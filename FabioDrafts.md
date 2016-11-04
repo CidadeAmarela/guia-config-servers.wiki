@@ -7,84 +7,7 @@ $ sudo apt-get install python-letsencrypt-apache
 $ sudo letsencrypt --apache -d dominio.com -d www.dominio.com  // multiplo dominio
 https://www.ssllabs.com/ssltest/analyze.html?d=dominio.com&latest // testar
 
-# USUÁRIOS E PERMISSÕES
-$ groupadd -g 200 postfix
-$ useradd -u 200 -d /dev/null -s /bin/false -g postfix postfix
-$ groupadd -g 201 postdrop
-$ groupadd -g 202 dovecot
-$ useradd -d /dev/null -s /bin/false -u 202 -g 202 dovecot
 
-$ groupadd -g 5000 vmail
-$ useradd -r -g vmail -u 5000 vmail -d /var/mail/vhosts -c "virtual mail user"
-
-# PASTAS E PERMISSÕES
-chown -R vmail:vmail /var/mail/vhosts
-chmod u+w /var/mail/vhosts
-chown -R vmail:dovecot /etc/dovecot
-chmod -R o-rwx /etc/dovecot
-chmod -R o-rwx /etc/postfix
-
-# BACKUPS
-$ cp /etc/postfix/main.cf /etc/postfix/main.cf.orig
-$ cp /etc/postfix/master.cf /etc/postfix/master.cf.orig
-$ cp /etc/dovecot/dovecot.conf /etc/dovecot/dovecot.conf.orig
-$ cp /etc/dovecot/conf.d/10-mail.conf /etc/dovecot/conf.d/10-mail.conf.orig
-$ cp /etc/dovecot/conf.d/10-auth.conf /etc/dovecot/conf.d/10-auth.conf.orig
-$ cp /etc/dovecot/dovecot-sql.conf.ext /etc/dovecot/dovecot-sql.conf.ext.orig
-$ cp /etc/dovecot/conf.d/10-master.conf /etc/dovecot/conf.d/10-master.conf.orig
-$ cp /etc/dovecot/conf.d/10-ssl.conf /etc/dovecot/conf.d/10-ssl.conf.orig
-
-# VERIFICAÇÕES
-
-**MX**
-Find the MX (mail exchange) server (exemplo: amazon)
-$ dig MX amazon.com +short // 5 amazon-smtp.amazon.com.
-Find the ip address of the mx server
-$ dig amazon-smtp.amazon.com +short // 207.171.184.25
-**LOG**
-$ /var/log/mail.log
-
-**COMANDOS**
-$ postconf // is the tool to peek inside the configurations of Postfix. It lists out everything in a name=value format linewise. So use the grep command to find whatever needed.
-$ dovecot -n
-$ ps -A | grep dovecot
-$ systemctl status dovecot.service
-$ doveadm user email1@dominio.com
-
-**MAILUTILS**
-$ echo "Teste de e-mail com postfix" | mail -s "Teste Postfix" user@dominio.com // teste de envio do postfix
-
-**PORTAS**
-$ netstat -ltnp
-$ telnet localhost 25 (465, 587, 993, 995)
-ehlo email.dominio.com ESMTP
-
-**PROTOCOLOS**
-$ ls -l /usr/share/dovecot/protocols.d // imapd lmtp pop3d
-$ telnet localhost pop3
-$ telnet localhost imap2
-$ openssl s_client -starttls smtp -connect localhost:25 -quiet
-$ openssl s_client -connect mail.dominio.com:993
-A1 LOGIN username password
-A2 LIST "" "*"
-A3 EXAMINE INBOX
-netcat mail.dominio.com 25
-ehlo dominio.com
-mail from: root@dominio.com
-rcpt to: fmaster@dominio.com
-Data
-Subject: My first mail for my domain
-Hi, Are you there? Regards, Admin
-. (and Enter In a new Line)
-Quit
-netcat mail.dominio.com 143
-* OK [CAPABILITY IMAP4rev1 UIDPLUS CHILDREN NAMESPACE THREAD=ORDEREDSUBJECT THREAD=REFERENCES SORT QUOTA IDLE ACL ACL2=UNION STARTTLS XCOURIEROUTBOX=INBOX.Outbox] Courier-IMAP ready. Copyright 1998-2005 Double Precision, Inc.  See COPYING for distribution information.
-a login fmaster password
-a OK LOGIN Ok.
-a logout
-
-**SSL**
-https://www.sslshopper.com/ssl-checker.html
 
 # CONFIGURAÇÃO MYSQL
 Criar usuário postfix no mysql: mysql -u root -p
@@ -336,3 +259,77 @@ ssl_key = </etc/letsencrypt/live/dominio.com/privkey.pem
 
 
 $ sudo service dovecot restart
+
+
+# USUÁRIOS E PERMISSÕES
+$ groupadd -g 5000 vmail
+$ useradd -r -g vmail -u 5000 vmail -d /var/mail/vhosts -c "virtual mail user"
+
+# PASTAS E PERMISSÕES
+chown -R vmail:vmail /var/mail/vhosts
+chmod u+w /var/mail/vhosts
+chown -R vmail:dovecot /etc/dovecot
+chmod -R o-rwx /etc/dovecot
+chmod -R o-rwx /etc/postfix
+
+# BACKUPS
+$ cp /etc/postfix/main.cf /etc/postfix/main.cf.orig
+$ cp /etc/postfix/master.cf /etc/postfix/master.cf.orig
+$ cp /etc/dovecot/dovecot.conf /etc/dovecot/dovecot.conf.orig
+$ cp /etc/dovecot/conf.d/10-mail.conf /etc/dovecot/conf.d/10-mail.conf.orig
+$ cp /etc/dovecot/conf.d/10-auth.conf /etc/dovecot/conf.d/10-auth.conf.orig
+$ cp /etc/dovecot/dovecot-sql.conf.ext /etc/dovecot/dovecot-sql.conf.ext.orig
+$ cp /etc/dovecot/conf.d/10-master.conf /etc/dovecot/conf.d/10-master.conf.orig
+$ cp /etc/dovecot/conf.d/10-ssl.conf /etc/dovecot/conf.d/10-ssl.conf.orig
+
+# VERIFICAÇÕES
+
+**MX**
+Find the MX (mail exchange) server (exemplo: amazon)
+$ dig MX amazon.com +short // 5 amazon-smtp.amazon.com.
+Find the ip address of the mx server
+$ dig amazon-smtp.amazon.com +short // 207.171.184.25
+**LOG**
+$ /var/log/mail.log
+
+**COMANDOS**
+$ postconf // is the tool to peek inside the configurations of Postfix. It lists out everything in a name=value format linewise. So use the grep command to find whatever needed.
+$ dovecot -n
+$ ps -A | grep dovecot
+$ systemctl status dovecot.service
+$ doveadm user email1@dominio.com
+
+**MAILUTILS**
+$ echo "Teste de e-mail com postfix" | mail -s "Teste Postfix" user@dominio.com // teste de envio do postfix
+
+**PORTAS**
+$ netstat -ltnp
+$ telnet localhost 25 (465, 587, 993, 995)
+ehlo email.dominio.com ESMTP
+
+**PROTOCOLOS**
+$ ls -l /usr/share/dovecot/protocols.d // imapd lmtp pop3d
+$ telnet localhost pop3
+$ telnet localhost imap2
+$ openssl s_client -starttls smtp -connect localhost:25 -quiet
+$ openssl s_client -connect mail.dominio.com:993
+A1 LOGIN username password
+A2 LIST "" "*"
+A3 EXAMINE INBOX
+netcat mail.dominio.com 25
+ehlo dominio.com
+mail from: root@dominio.com
+rcpt to: fmaster@dominio.com
+Data
+Subject: My first mail for my domain
+Hi, Are you there? Regards, Admin
+. (and Enter In a new Line)
+Quit
+netcat mail.dominio.com 143
+* OK [CAPABILITY IMAP4rev1 UIDPLUS CHILDREN NAMESPACE THREAD=ORDEREDSUBJECT THREAD=REFERENCES SORT QUOTA IDLE ACL ACL2=UNION STARTTLS XCOURIEROUTBOX=INBOX.Outbox] Courier-IMAP ready. Copyright 1998-2005 Double Precision, Inc.  See COPYING for distribution information.
+a login fmaster password
+a OK LOGIN Ok.
+a logout
+
+**SSL**
+https://www.sslshopper.com/ssl-checker.html
