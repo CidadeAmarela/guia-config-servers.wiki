@@ -220,3 +220,81 @@ query = SELECT email FROM virtual_users WHERE email='%s'
 
 $ sudo service postfix restart
 
+**arquivo /etc/postfix/master.cf:**
+descomentar
+submission inet n       -       -       -       -       smtpd // enables the MSA service on port 587
+smtps     inet  n       -       -       -       -       smtpd // starts the SSL-enabled SMTP service on port 465
+
+
+$ chmod -R o-rwx /etc/postfix
+$ sudo service postfix restart
+
+
+# INSTALAÇÃO DOVECOT
+sudo apt-get install dovecot-imapd dovecot-pop3d dovecot-lmtpd dovecot-mysql
+
+
+**arquivo /etc/dovecot/dovecot.conf:**
+descomentar:
+!include_try /usr/share/dovecot/protocols.d/*.protocol
+!include_try local.conf
+
+
+$ ls -l /usr/share/dovecot/protocols.d // verificar protocolos imapd lmtp pop3d
+
+
+**arquivo /etc/dovecot/conf.d/10-mail.conf:**
+mail_location = maildir:/var/mail/vhosts/%d/%n // /var/mail/vhosts/dominio.com/mailuser/
+mail_privileged_group = mail
+
+
+$ ls -ld /var/mail // verificar permissão
+$ mkdir /var/mail/vhosts/dominio.com  // pasta para armazenar emails
+$ groupadd -g 5000 vmail
+$ useradd -g vmail -u 5000 vmail -d /var/mail
+$ chown -R vmail:vmail /var/mail // trocar proprietário
+
+
+**arquivo /etc/dovecot/conf.d/10-master.conf:**
+service imap-login {
+  inet_listener imap {
+    #port = 143
+  }
+  inet_listener imaps {
+    port = 993
+    ssl = yes
+  }
+service pop3-login {
+  inet_listener pop3 {
+    #port = 110
+  }
+  inet_listener pop3s {
+    port = 995
+    ssl = yes
+  }
+}
+service lmtp {
+  unix_listener /var/spool/postfix/private/dovecot-lmtp {
+    mode = 0600
+        user = postfix
+        group = postfix
+  }
+service auth {
+  unix_listener /var/spool/postfix/private/auth {
+    mode = 0666
+        user=postfix
+        group=postfix
+ }
+unix_listener auth-userdb {
+    mode = 0600
+    user = vmail
+    #group =
+  }
+# Auth process is run as this user.
+  user = dovecot
+service auth-worker {
+  # Auth worker process is run as root by default, so that it can access
+  # /etc/shadow. If this isn't necessary, the user should be changed to
+  # $default_internal_user.
+  user = vmail
+}
