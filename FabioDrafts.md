@@ -73,7 +73,7 @@ VALUES
 INSERT INTO `postfix`.`virtual_aliases`
   (`id`, `domain_id`, `source`, `destination`)
 VALUES
-  ('1', '1', 'alias@yellowtown.org', 'peter@yellowotown.org');
+  ('1', '1', 'alias@yellowtown.org', 'peter@yellowtown.org');
 ```
 
 # INSTALAÇÃO POSTIFIX
