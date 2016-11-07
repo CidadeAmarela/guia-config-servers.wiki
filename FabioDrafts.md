@@ -1,23 +1,27 @@
 Guia de instalação Email Server
 
 # INSTALAÇÃO SSL
-letsencrypt
+
+```ssh
+# letsencrypt
 $ sudo apt-get update
 $ sudo apt-get install python-letsencrypt-apache
 $ sudo letsencrypt --apache -d dominio.com -d www.dominio.com
-https://www.ssllabs.com/ssltest/analyze.html?d=dominio.com&latest
-
-
+```
+testes em https://www.ssllabs.com/ssltest/analyze.html?d=dominio.com&latest
 
 # CONFIGURAÇÃO MYSQL
-Criar usuário postfix no mysql: mysql -u root -p
+Criar usuário postfix no mysql: `mysql -u root -p`. Ver considerações tb [na Wiki sobre create table](https://github.com/CidadeAmarela/guia-config-servers/wiki/Conven%C3%A7%C3%B5es-MySQL-e-PostgreSQL)
+
+```sql
 CREATE USER 'postfix'@'localhost' IDENTIFIED BY 'password';
 GRANT ALL PRIVILEGES ON * . * TO 'postfix'@'localhost';
 FLUSH PRIVILEGES;
 CREATE DATABASE postfix DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
-
+```
 
 # CREATE TABLE
+```sql
 CREATE TABLE `virtual_domains` (
   `id` int(11) NOT NULL auto_increment,
   `name` varchar(50) NOT NULL,
@@ -44,9 +48,10 @@ CREATE TABLE `virtual_aliases` (
   PRIMARY KEY (`id`),
   FOREIGN KEY (domain_id) REFERENCES virtual_domains(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
+```
 
 # ADDING DATA
+```sql
 INSERT INTO `postfix`.`virtual_domains`
   (`id` ,`name`)
 VALUES
@@ -67,10 +72,14 @@ INSERT INTO `postfix`.`virtual_aliases`
   (`id`, `domain_id`, `source`, `destination`)
 VALUES
   ('1', '1', 'alias@yellowtown.org', 'peter@yellowotown.org');
-
+```
 
 # INSTALAÇÃO POSTIFIX
+
+```sh
 $ apt-get install postfix postfix-mysql
+```
+```
 1º tela interativa = ok
 2º tela interativa = Internet Site
 3º tela interativa = dominio.com
@@ -83,7 +92,7 @@ $ apt-get install postfix postfix-mysql
 10º tela interativa = all
 
 **OBS: havendo necessidade, reconfigurar utilizando dpkg-reconfigure postfix.**
-
+```
 
 **arquivo /etc/postfix/main.cf:**
 myshostname = mail.dominio.com
