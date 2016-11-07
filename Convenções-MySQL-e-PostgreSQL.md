@@ -9,3 +9,4 @@ CREATE DATABASE nomeDaBase
 
 Opcionalmente, se justificado, usar `COLLATE utf8_general_ci`... Ver discussão em http://pt.stackoverflow.com/a/72142/4186
 
+... Dicionários `pt-BR`...
