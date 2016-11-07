@@ -14,7 +14,7 @@ testes em https://www.ssllabs.com/ssltest/analyze.html?d=dominio.com&latest
 Criar usuário postfix no mysql: `mysql -u root -p`. 
 ```sql
 CREATE USER 'postfix'@'localhost' IDENTIFIED BY 'password';
-GRANT ALL PRIVILEGES ON * . * TO 'postfix'@'localhost';
+GRANT ALL PRIVILEGES ON * postfix. * TO 'postfix'@'localhost';
 FLUSH PRIVILEGES;
 CREATE DATABASE postfix 
  DEFAULT CHARACTER SET utf8 
