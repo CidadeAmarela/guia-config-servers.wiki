@@ -6,7 +6,7 @@ Guia de instalação Email Server
 # letsencrypt
 $ sudo apt-get update
 $ sudo apt-get install python-letsencrypt-apache
-$ sudo letsencrypt --apache -d dominio.com -d www.dominio.com
+$ sudo letsencrypt --apache -d yellowtown.org -d www.yellowtown.org -d wiki.yellowtown.org -d atarica.com.br -d www.atarica.com.br -d fabrincantes.com -d www.fabrincantes.com -d redemocracia.com.br -d www.redemocracia.com.br -d redemocratizando.com.br -d wiki-do-mei.org -d www.wiki-do-mei.org -d zenzemar.com.br -d www.zenzemar.com.br
 ```
 testes em https://www.ssllabs.com/ssltest/analyze.html?d=dominio.com&latest
 
