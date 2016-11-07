@@ -183,11 +183,39 @@ mail_privileged_group = mail
 
 
 $ ls -ld /var/mail
-$ mkdir /var/mail/vhosts/dominio.com
+$ mkdir -p /var/mail/vhosts/yellowtown.org
+$ mkdir -p /var/mail/vhosts/fabrincantes.com
+$ mkdir -p /var/mail/vhosts/zenzemar.com.br
 $ groupadd -g 5000 vmail
 $ useradd -g vmail -u 5000 vmail -d /var/mail
 $ chown -R vmail:vmail /var/mail
 
+**arquivo /etc/dovecot/conf.d/10-auth.conf:**
+disable_plaintext_auth = yes
+auth_mechanisms = plain login
+Comentar:
+#!include auth-system.conf.ext
+Descomentar:
+!include auth-sql.conf.ext
+
+**arquivo /etc/dovecot/conf.d/auth-sql.conf.ext:**
+passdb {
+  driver = sql
+  args = /etc/dovecot/dovecot-sql.conf.ext
+}
+userdb {
+  driver = static
+  args = uid=vmail gid=vmail home=/var/mail/vhosts/%d/%n
+}
+
+**arquivo /etc/dovecot/dovecot-sql.conf.ext:**
+driver = mysql
+connect = host=localhost dbname=postfix user=postfix password=senha
+default_pass_scheme = SHA512-CRYPT
+password_query = SELECT email as user, password FROM virtual_users WHERE email='%u';
+
+$ chown -R vmail:dovecot /etc/dovecot
+$ chmod -R o-rwx /etc/dovecot
 
 **arquivo /etc/dovecot/conf.d/10-master.conf:**
 service imap-login {
@@ -233,44 +261,12 @@ service auth-worker {
   user = vmail
 }
 
-
-**arquivo /etc/dovecot/conf.d/10-auth.conf:**
-disable_plaintext_auth = yes
-auth_mechanisms = plain login
-Comentar:
-#!include auth-system.conf.ext
-Descomentar:
-!include auth-sql.conf.ext
-
-
-**arquivo /etc/dovecot/conf.d/auth-sql.conf.ext:**
-passdb {
-  driver = sql
-  args = /etc/dovecot/dovecot-sql.conf.ext
-}
-userdb {
-  driver = static
-  args = uid=vmail gid=vmail home=/var/mail/vhosts/%d/%n
-}
-
-
-**arquivo /etc/dovecot/dovecot-sql.conf.ext:**
-driver = mysql
-connect = host=localhost dbname=postfix user=postfix password=senha
-default_pass_scheme = SHA512-CRYPT
-password_query = SELECT email as user, password FROM virtual_users WHERE email='%u';
-
-$ chown -R vmail:dovecot /etc/dovecot
-$ chmod -R o-rwx /etc/dovecot
-
 **arquivo /etc/dovecot/conf.d/10-ssl.conf:**
 ssl = required
-ssl_cert = </etc/letsencrypt/live/dominio.com/fullchain.pem
-ssl_key = </etc/letsencrypt/live/dominio.com/privkey.pem
-
+ssl_cert = </etc/letsencrypt/live/yellowtown.org/fullchain.pem
+ssl_key = </etc/letsencrypt/live/yellowtown.org/privkey.pem
 
 $ sudo service dovecot restart
-
 
 # USUÁRIOS E PERMISSÕES
 $ groupadd -g 5000 vmail
