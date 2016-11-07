@@ -67,7 +67,7 @@ INSERT INTO `postfix`.`virtual_users`
 VALUES
   ('1', '1', ENCRYPT('password', CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'peter@yellowtown.org'),
   ('2', '2', ENCRYPT('password', CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'peter@fabrincantes.com'),
-  ('2', ‘3', ENCRYPT('password', CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'peter@zenzemar.com.br');
+  ('3', ‘3', ENCRYPT('password', CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'peter@zenzemar.com.br');
 
 
 INSERT INTO `postfix`.`virtual_aliases`
