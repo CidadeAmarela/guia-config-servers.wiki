@@ -11,14 +11,16 @@ $ sudo letsencrypt --apache -d dominio.com -d www.dominio.com
 testes em https://www.ssllabs.com/ssltest/analyze.html?d=dominio.com&latest
 
 # CONFIGURAÇÃO MYSQL
-Criar usuário postfix no mysql: `mysql -u root -p`. Ver considerações tb [na Wiki sobre create table](https://github.com/CidadeAmarela/guia-config-servers/wiki/Conven%C3%A7%C3%B5es-MySQL-e-PostgreSQL)
-
+Criar usuário postfix no mysql: `mysql -u root -p`. 
 ```sql
 CREATE USER 'postfix'@'localhost' IDENTIFIED BY 'password';
 GRANT ALL PRIVILEGES ON * . * TO 'postfix'@'localhost';
 FLUSH PRIVILEGES;
-CREATE DATABASE postfix DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
+CREATE DATABASE postfix 
+ DEFAULT CHARACTER SET utf8 
+ DEFAULT COLLATE utf8_swedish_ci;
 ```
+Ver considerações sobre *collate* [na Wiki sobre create table](https://github.com/CidadeAmarela/guia-config-servers/wiki/Conven%C3%A7%C3%B5es-MySQL-e-PostgreSQL).
 
 # CREATE TABLE
 ```sql
