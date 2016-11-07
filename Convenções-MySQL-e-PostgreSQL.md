@@ -22,6 +22,6 @@ WITH OWNER = postgres
    TEMPLATE template0;
 ```
 
-No MySQL, opcionalmente quando justificado, usar `COLLATE utf8_general_ci`... Ver discussão em http://pt.stackoverflow.com/a/72142/4186
+No MySQL, opcionalmente quando justificado, usar `COLLATE utf8_general_ci`, ver [discussão](http://pt.stackoverflow.com/a/72142/4186).
 
 ... Dicionários `pt-BR`...
