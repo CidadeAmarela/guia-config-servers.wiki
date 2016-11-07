@@ -5,16 +5,18 @@ Obrigatoriamente *charset UTF-8*. Quanto à sensibilidade a maiúsculas e ordena
 
 ```sql
 -- MySQL
+-- (não sensível a acentos latinos ou maísculas/minúsculas)
 CREATE DATABASE nomeDaBase 
  DEFAULT CHARACTER SET utf8 DEFAULT 
- COLLATE latin1_swedish_ci;  -- não sensível a acentos latinos ou maísculas/minúsculas  
+ COLLATE latin1_swedish_ci;  
 
 -- PostgreSQL
+-- (segue padrão pt-BR e permite  controle da sensibilidade em separado)
 CREATE DATABASE nomeDaBase
 WITH OWNER = postgres
         ENCODING = 'UTF8'
         TABLESPACE = pg_default
-        LC_COLLATE = 'pt_BR.UTF-8'  -- segue padrão pt-BR e permite  controle da sensibilidade em separado
+        LC_COLLATE = 'pt_BR.UTF-8'
         LC_CTYPE = 'pt_BR.UTF-8'
     CONNECTION LIMIT = -1
    TEMPLATE template0;
