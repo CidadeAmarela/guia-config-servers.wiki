@@ -84,8 +84,8 @@ $ apt-get install postfix postfix-mysql
 ```
 1º tela interativa = ok
 2º tela interativa = Internet Site
-3º tela interativa = dominio.com
-4º tela interativa = colocar email do system administrator
+3º tela interativa = yellowtown.org
+4º tela interativa = peter@yellowtown.org
 5º tela interativa = $myhostanme, localhost, localhost.$mydomain
 6º tela interativa = no
 7º tela interativa = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
@@ -97,14 +97,14 @@ $ apt-get install postfix postfix-mysql
 ```
 
 **arquivo /etc/postfix/main.cf:**
-myshostname = mail.dominio.com
+myshostname = yellowtown.org
 mydomain = dominio.com
 myorigin = /etc/mailname
 mydestination = $myhostname, localhost, localhost.$mydomain
 mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128
 # TLS parameters
-smtpd_tls_cert_file=/etc/letsencrypt/live/dominio.com/fullchain.pem
-smtpd_tls_key_file=/etc/letsencrypt/live/dominio.com/privkey.pem
+smtpd_tls_cert_file=/etc/letsencrypt/live/yellowtown.org/fullchain.pem
+smtpd_tls_key_file=/etc/letsencrypt/live/yellowtown.org/privkey.pem
 smtpd_use_tls=yes
 smtpd_tls_auth_only = yes
 smtpd_tls_session_cache_database = btree:${data_directory}/smtpd_scache
