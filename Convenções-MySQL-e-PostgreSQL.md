@@ -1,17 +1,25 @@
 Convenções a serem adotadas em todos os servidores CidadeAmarela
 
 ## Charset e collate
+Obrigatoriamente *charset UTF-8*. Quanto à sensibilidade a maiúsculas e ordenação (indiferente ou não a acentos), preferir não-sensibilidade. Em casos onde o pt-BR é configurável, a convenção pode variar conforme a tradição de uso nos projetos legados (no PostgreSQL já adotava-se `pt-BR`). 
 
 ```sql
 -- MySQL
 CREATE DATABASE nomeDaBase 
  DEFAULT CHARACTER SET utf8 DEFAULT 
- COLLATE latin1_swedish_ci; 
+ COLLATE latin1_swedish_ci;  -- não sensível a acentos latinos ou maísculas/minúsculas  
 
 -- PostgreSQL
-...
+CREATE DATABASE nomeDaBase
+WITH OWNER = postgres
+        ENCODING = 'UTF8'
+        TABLESPACE = pg_default
+        LC_COLLATE = 'pt_BR.UTF-8'  -- segue padrão pt-BR e permite  controle da sensibilidade em separado
+        LC_CTYPE = 'pt_BR.UTF-8'
+    CONNECTION LIMIT = -1
+   TEMPLATE template0;
 ```
 
-Opcionalmente, se justificado, usar `COLLATE utf8_general_ci`... Ver discussão em http://pt.stackoverflow.com/a/72142/4186
+No MySQL, opcionalmente quando justificado, usar `COLLATE utf8_general_ci`... Ver discussão em http://pt.stackoverflow.com/a/72142/4186
 
 ... Dicionários `pt-BR`...
