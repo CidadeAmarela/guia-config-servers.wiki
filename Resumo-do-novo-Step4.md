@@ -24,6 +24,8 @@ Depois lembre-se retomar a **renovação** indicada no [digitalocean.com/tutoria
 
 NOTA: não usar `revoke`, exceto com plena confiança do que faz  `letsencrypt revoke --cert-path /caminho/do/seusite-cert.pem`, pois ele tira o certificado do ar, e não é preciso na expanção nem na substituição de domínios ou subdomínios.
 
+Mais uma ref: [LetsEncrypt, Ubuntu 16.04, Apache, Postfix and Dovecot SSL](https://schipka.com/archives/130).
+
 ## Enfim, Postfix (antigo step4) 
 
 ```ssh
