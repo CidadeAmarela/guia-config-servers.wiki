@@ -42,9 +42,14 @@ sudo chmod -R g+w /var/www/html/wp-content/plugins
 
 ## Segurança
 Gerar chaves de segurança: WordPress secret key generator
-`curl -s https://api.wordpress.org/secret-key/1.1/salt/` ??
-
-criar (ex. com `nano`) o arquivo  `/var/www/html/wp-config.php` com o seguinte conteúdo,
+```sh
+curl -s https://api.wordpress.org/secret-key/1.1/salt/ > /var/www/html/wp-config.php` 
+```
+> REFS
+> * [codex.wordpress.org/Editing_wp-config.php](https://codex.wordpress.org/Editing_wp-config.php
+> * [digitalocean.com/community/tutorials/how-to-install-wordpress-with-lamp-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-with-lamp-on-ubuntu-16-04)
+ 
+Com   `more /var/www/html/wp-config.php` vai visualizar algo como,
 ```php
 define('AUTH_KEY', 'VALUES COPIED...');
 define('SECURE_AUTH_KEY', 'VALUES COPIED...');
@@ -60,8 +65,6 @@ define('DB_PASSWORD', 'password');
 define('FS_METHOD', 'direct'); // Incluir o método para instalação de plugins
 ```
 Por fim acessar `http://dominio.com/wp-admin` e instalar normalmente.
-
-
 
 # WORDPRESS MULTISITE
 
