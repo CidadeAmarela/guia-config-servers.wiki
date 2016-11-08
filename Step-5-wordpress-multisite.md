@@ -50,7 +50,7 @@ Gerar chaves de segurança: WordPress secret key generator
 curl -s https://api.wordpress.org/secret-key/1.1/salt/ > /var/www/html/wp-config.php` 
 ```
 > REFS
-> * [codex.wordpress.org/Editing_wp-config.php](https://codex.wordpress.org/Editing_wp-config.php
+> * [codex.wordpress.org/Editing_wp-config.php](https://codex.wordpress.org/Editing_wp-config.php)
 > * [digitalocean.com/community/tutorials/how-to-install-wordpress-with-lamp-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-install-wordpress-with-lamp-on-ubuntu-16-04)
  
 Com   `more /var/www/html/wp-config.php` vai visualizar algo como,
