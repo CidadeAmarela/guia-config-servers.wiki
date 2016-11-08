@@ -147,3 +147,23 @@ Home: http://subdominio.dominio.com/
 ... revisar com a REF.
 
 > REF https://wpengine.com/support/how-to-change-a-multi-site-primary-domain
+
+É delicado, como o WordPress guarda dados serializados no banco MySQL, alterações podem causar corrupção de dados. Abaixo uma lista das 5 tabelas principais e opções que precisam ser alteradas  
+(notar que estamos assumindo prefixos de tabela  “wp_”, trocar! se for outro)
+
+* wp_options: opções “siteurl” and “home” 
+* wp_site:  "domain" (valor sem HTTP)
+* wp_sitemeta: the option named “siteurl” (valor com HTTP)
+* wp_blogs: any entries in the “domains” column that have the old domain name
+* wp_#_options: Each sub-site will have sets of tables that correspond to the blog_id in the wp_blogs table.  You need to go to the wp_#_options table, where # corresponds to the blog_id, and update the “siteurl” and “home” settings in that table.
+
+A seguir UPDATES:
+```SQL
+-- conferir com 
+SELECT * FROM wp_site LIMIT 0, 100;  -- achar o id correto!
+UPDATE wp_site SET domain='??novo??' WHERE id=1;  -- muda o campo
+
+SELECT * FROM wp_sitemeta LIMIT 0, 100;  -- achar o id correto!
+UPDATE wp_site SET siteurl='??novo??' WHERE meta_id=13;  -- muda o campo
+...
+```
