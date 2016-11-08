@@ -6,7 +6,8 @@ Criar Base de Dados (`mysql -u root -p`)
 CREATE DATABASE wordpress DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_swedish_ci;
 CREATE USER wordpressuser@localhost;
 SET PASSWORD FOR wordpressuser@localhost= PASSWORD("password");
-GRANT ALL PRIVILEGES ON wordpress.* TO wordpressuser@localhost IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON wordpress.* 
+      TO wordpressuser@localhost IDENTIFIED BY 'password';
 FLUSH PRIVILEGES;
 ```
 
@@ -32,13 +33,16 @@ cd /wordpress
 cp wp-config-sample.php wp-config.php
 sudo rsync -avP /tmp/wordpress/. /var/www/html/ # copia todo conteúdo
 cd /var/www/html
-sudo mkdir /var/www/html/wp-content/uploads
-sudo chown -R user:www-data /var/www/html # apache user
+sudo mkdir /var/www/html/wp-content/uploads  
+# apache user pra tudo (files and directories)
+sudo chown -R user:www-data /var/www/html
 sudo chown -R :www-data /var/www/html/wp-content/uploads
+# e permissoes, usar find se for 755 ou 777 
 sudo chmod -R g+w /var/www/html/wp-content
 sudo chmod -R g+w /var/www/html/wp-content/themes
 sudo chmod -R g+w /var/www/html/wp-content/plugins
 ```
+NOTA: evitar usar `chmod` ou `chown` com `-R` visto que não discrimina pastas de arquivos (é um "bug" legado!)
 
 ## Segurança
 Gerar chaves de segurança: WordPress secret key generator
