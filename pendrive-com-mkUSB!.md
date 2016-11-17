@@ -1,0 +1,7 @@
+Ver http://phillw.net/isos/linux-tools/mkusb/mkUSB-quick-start-manual.pdf
+
+e outros tutoriais sobre uso do mkUSB e instalação persistente.
+
+Pode-se testar com Debian Stable Live Hybrid ou com XUBUNTU.
+
+PS: sobre uso do unetbootin, talvez esteja sendo abandonado a favor do mkUSB, ver indício nesse aviso [Do NOT use unetbootin for Debian CD images](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=775689)... A própria distribuição UBUNTU já assumiu responsabilidade pelo mkUSB, o que o torna mais confiável.
