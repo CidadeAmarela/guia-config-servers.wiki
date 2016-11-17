@@ -10,3 +10,7 @@ PS: sobre uso do unetbootin, talvez esteja sendo abandonado a favor do mkUSB, ve
 -----
 
 Depois de testar, criar git e atualizar http://unix.stackexchange.com/q/321152/130402
+
+-----
+
+Projeto HalfTails: pendrive similar ao Tails, construído a partir do Debian Stable, com apt-get do mesmo firefox, etc. mas sem uso do Tor.  O objetivo é justamente é ter uma conexão rápida e não se destacar na rede.
