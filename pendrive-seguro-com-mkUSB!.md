@@ -1,3 +1,7 @@
+... em construção ... Projeto **HalfTails**
+
+----
+
 Ver http://phillw.net/isos/linux-tools/mkusb/mkUSB-quick-start-manual.pdf
 
 e outros tutoriais sobre uso do mkUSB e instalação persistente.
