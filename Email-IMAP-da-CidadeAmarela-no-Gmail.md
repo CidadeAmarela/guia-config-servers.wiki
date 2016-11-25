@@ -10,10 +10,11 @@ Na seção "Enviar e-mail como", clique em Adicionar outro endereço de e-mail q
 Digite seu nome e o endereço com o qual pretende enviar mensagens.
 Clique em Próxima etapa.
 
+* antes Habilitar IMAP
 * servidor SMTP (yellowtown.org NAO "smtp.yellow") 
 *  nome de usuário completo: fulano@dominio 
 *  senha IMAP.
-* conexão TLS
+* conexão SSL
 * porta 465
 
 Clique em Adicionar conta.
