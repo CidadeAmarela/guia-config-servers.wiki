@@ -22,60 +22,6 @@ CREATE DATABASE postfix
 ```
 Ver considerações sobre *collate* [na Wiki sobre create table](https://github.com/CidadeAmarela/guia-config-servers/wiki/Conven%C3%A7%C3%B5es-MySQL-e-PostgreSQL).
 
-# CREATE TABLE
-```sql
-CREATE TABLE `virtual_domains` (
-  `id` int(11) NOT NULL auto_increment,
-  `name` varchar(50) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
-
-CREATE TABLE `virtual_users` (
-  `id` int(11) NOT NULL auto_increment,
-  `domain_id` int(11) NOT NULL,
-  `password` varchar(106) NOT NULL,
-  `email` varchar(100) NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `email` (`email`),
-  FOREIGN KEY (domain_id) REFERENCES virtual_domains(id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
-
-CREATE TABLE `virtual_aliases` (
-  `id` int(11) NOT NULL auto_increment,
-  `domain_id` int(11) NOT NULL,
-  `source` varchar(100) NOT NULL,
-  `destination` varchar(100) NOT NULL,
-  PRIMARY KEY (`id`),
-  FOREIGN KEY (domain_id) REFERENCES virtual_domains(id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-```
-
-# ADDING DATA
-```sql
-INSERT INTO `postfix`.`virtual_domains`
-  (`id` ,`name`)
-VALUES
-  ('1', 'yellowtown.org'),
-  ('2', 'fabrincantes.com'),
-  ('3', 'zenzemar.com.br');
-
-
-INSERT INTO `postfix`.`virtual_users`
-  (`id`, `domain_id`, `password` , `email`)
-VALUES
-  ('1', '1', ENCRYPT('password', CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'peter@yellowtown.org'),
-  ('2', '2', ENCRYPT('password', CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'peter@fabrincantes.com'),
-  ('3', '3', ENCRYPT('password', CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'peter@zenzemar.com.br');
-
-
-INSERT INTO `postfix`.`virtual_aliases`
-  (`id`, `domain_id`, `source`, `destination`)
-VALUES
-  ('1', '1', 'alias@yellowtown.org', 'peter@yellowtown.org');
-```
-
 # INSTALAÇÃO POSTIFIX
 
 ```sh
@@ -116,41 +62,69 @@ smtpd_sasl_type = dovecot
 smtpd_sasl_path = private/auth
 smtpd_sasl_auth_enable = yes
 #Virtual domains, users, and aliases
-virtual_mailbox_domains = mysql:/etc/postfix/mysql-virtual-mailbox-domains.cf
-virtual_mailbox_maps = mysql:/etc/postfix/mysql-virtual-mailbox-maps.cf
-virtual_alias_maps = mysql:/etc/postfix/mysql-virtual-alias-maps.cf,
-        mysql:/etc/postfix/mysql-virtual-email2email.cf
+virtual_mailbox_domains =
+mysql:/etc/postfix/sql/mysql_virtual_domains_maps.cf
+virtual_mailbox_maps =
+mysql:/etc/postfix/sql/mysql_virtual_mailbox_maps.cf,
+mysql:/etc/postfix/sql/mysql_virtual_alias_domain_mailbox_maps.cf
+virtual_alias_maps =
+mysql:/etc/postfix/sql/mysql_virtual_alias_maps.cf,
+mysql:/etc/postfix/sql/mysql_virtual_alias_domain_maps.cf,
+mysql:/etc/postfix/sql/mysql_virtual_alias_domain_catchall_maps.cf
 
-**/etc/postfix/mysql-virtual-mailbox-domains.cf:**
+$ mkdir /etc/postfix/sql
+
+**/etc/postfix/sql/mysql_virtual_domains_maps.cf:**
 user = postfix
 password = password
 hosts = 127.0.0.1
 dbname = postfix
-query = SELECT 1 FROM virtual_domains WHERE name='%s'
+query = SELECT domain FROM domain WHERE domain='%s' AND active = '1'
+#query = SELECT domain FROM domain WHERE domain='%s'
+#optional query to use when relaying for backup MX
+#query = SELECT domain FROM domain WHERE domain='%s' AND backupmx = '0' AND active = '1'
+#expansion_limit = 100
 
-
-**/etc/postfix/mysql-virtual-mailbox-maps.cf:**
+**/etc/postfix/sql/mysql_virtual_mailbox_maps.cf:**
 user = postfix
 password = password
 hosts = 127.0.0.1
 dbname = postfix
-query = SELECT 1 FROM virtual_users WHERE email='%s'
+query    = SELECT maildir FROM mailbox WHERE username='%s' AND active = '1'
+#expansion_limit = 100
 
-
-**/etc/postfix/mysql-virtual-alias-maps.cf:**
+**/etc/postfix/sql/mysql_virtual_alias_domain_mailbox_maps.cf:**
 user = postfix
 password = password
 hosts = 127.0.0.1
 dbname = postfix
-query = SELECT destination FROM virtual_aliases WHERE source='%s'
+query = SELECT maildir FROM mailbox, alias_domain WHERE alias_domain.alias_domain = '%d' and mailbox.username = CONCAT('%u', '@', alias_domain.target_domain) AND mailbox.active = '1' AND alias_domain.active='1'
 
-
-**/etc/postfix/mysql-virtual-email2email.cf:**
+**/etc/postfix/sql/mysql_virtual_alias_maps.cf:**
 user = postfix
 password = password
 hosts = 127.0.0.1
 dbname = postfix
-query = SELECT email FROM virtual_users WHERE email='%s'
+query = SELECT goto FROM alias WHERE address='%s' AND active = '1'
+#expansion_limit = 100
+
+**/etc/postfix/sql/mysql_virtual_alias_domain_maps.cf:**
+user = postfix
+password = password
+hosts = 127.0.0.1
+dbname = postfix
+query = SELECT goto FROM alias, alias_domain WHERE alias_domain.alias_domain = '%d' and alias.address = CONCAT('%u', '@', alias_domain.target_domain) AND alias.active = '1' AND alias_domain.active='1'
+
+**/etc/postfix/sql/mysql_virtual_alias_domain_catchall_maps.cf:**
+# handles catch-all settings of target-domain
+user = postfix
+password = password
+hosts = 127.0.0.1
+dbname = postfix
+query  = SELECT goto FROM alias, alias_domain WHERE alias_domain.alias_domain = '%d' and alias.address = CONCAT('@', alias_domain.target_domain) AND alias.active = '1' AND alias_domain.active='1'
+
+$ sudo chgrp postfix /etc/postfix/sql/mysql_*.cf
+$ sudo chmod 640 /etc/postfix/sql/mysql_*.cf
 
 $ sudo service postfix restart
 
@@ -210,8 +184,8 @@ userdb {
 
 **arquivo /etc/dovecot/dovecot-sql.conf.ext:**
 driver = mysql
-connect = host=localhost dbname=postfix user=postfix password=senha
-default_pass_scheme = SHA512-CRYPT
+connect = host=127.0.0.1 dbname=postfix user=postfix password=senha
+default_pass_scheme = MD5-CRYPT
 password_query = SELECT email as user, password FROM virtual_users WHERE email='%u';
 
 $ chown -R vmail:dovecot /etc/dovecot
@@ -237,7 +211,7 @@ service pop3-login {
 }
 service lmtp {
   unix_listener /var/spool/postfix/private/dovecot-lmtp {
-    mode = 0600
+    mode = 0666
         user = postfix
         group = postfix
   }
@@ -248,7 +222,7 @@ service auth {
         group=postfix
  }
 unix_listener auth-userdb {
-    mode = 0600
+    mode = 0666
     user = vmail
     #group =
   }
@@ -268,6 +242,88 @@ ssl_key = </etc/letsencrypt/live/yellowtown.org/privkey.pem
 
 $ sudo service dovecot restart
 
+# INSTALAÇÃO POSTFIXADMIN
+$ apt-get install php7.0-mbstring php7.0-imap
+$ service apache2 restart
+
+
+$ cd /var/www/html
+$ wget http://downloads.sourceforge.net/project/postfixadmin/postfixadmin/postfixadmin-3.0/postfixadmin-3.0.tar.gz
+$ tar -zxf postfixadmin-3.0.tar.gz
+$ mv postfixadmin-3.0 pfadm
+$ cd pfadm
+$ chmod -R 777 templates_c
+$ cp config.inc.php config.inc-sample.php
+$ chown postfix:postfix  /var/www/html/pfadm/
+$ chmod g+rwx  /var/www/html/pfadm/
+
+
+arquivo /var/www/pfadm/config.inc.php:
+// Setar para true.
+$CONF['configured'] = true;
+// Definir o tipo de banco de dados, host, usuário, senha e base de dados.
+$CONF['database_type'] = 'mysqli';
+$CONF['database_host'] = 'localhost';
+$CONF['database_user'] = 'postfixadmin';
+$CONF['database_password'] = 'sua senha'; // Aqui você coloca sua senha.
+$CONF['database_name'] = 'postfix';
+// Email do administrador.
+$CONF['admin_email'] = 'postmaster@dominio.com';
+$CONF['encrypt'] = 'md5crypt';
+$CONF['domain_path'] = 'YES';
+$CONF['domain_in_mailbox'] = 'NO';
+
+
+Digitar no browser: http://45.55.221.141/pfadm/setup.php
+
+
+**Change setup password**
+Setup password
+Setup password (again)
+Generate hash password
+
+
+arquivo /var/www/pfadm/config.inc.php: // colocar o password gerado acima
+$CONF['setup_password'] = '852594c6a73547982879632624cdc92b:6876cc5d985ea1ecf3d228dd64db119f33523f74';
+
+
+//Create superadmin account
+Setup password Lost password?
+Administrador: Endereço de email
+Senha: Senha (confirmação):
+
+
+// tela de login:
+http://45.55.221.141/pfadm/login.php
+
+# CONFIGURAR EMAIL NO GMAIL
+**Enviar e-mails de um endereço ou alias diferente**
+Se você for o proprietário de outro endereço de e-mail, é possível enviar e-mail com esse endereço. Por exemplo:
+Yahoo, Outlook ou outro endereço que não seja do Gmail
+Seu domínio ou alias do trabalho, da escola ou da empresa, como @suaescola.edu ou seualias@gmail.com
+Outro endereço do Gmail
+**Etapa 1: Adicionar um endereço de e-mail que você possui**
+Abra o Gmail no computador.
+No canto superior direito, clique em Configurações  Configurações.
+Clique na guia Contas e importação ou Contas.
+Na seção "Enviar e-mail como", clique em Adicionar outro endereço de e-mail que você possui.
+Digite seu nome e o endereço com o qual pretende enviar mensagens.
+Clique em Próxima etapa.
+Insira o servidor SMTP (yellowtown.org) e o nome de usuário@dominio e a senha dessa conta.
+Clique em Adicionar conta.
+**Etapa 2: Confirmar o endereço**
+Faça login na conta que você adicionou.
+Abra a mensagem de confirmação que você recebeu do Gmail.
+Clique no link.
+**Etapa 3: Alterar o endereço "De"**
+Na mensagem, clique na linha "De".
+(Se você não vir o campo "De", clique no espaço ao lado do e-mail do destinatário.)
+Selecione o endereço de envio.
+
+
+
+# RESUMO
+´´´
 # USUÁRIOS E PERMISSÕES
 $ groupadd -g 5000 vmail
 $ useradd -r -g vmail -u 5000 vmail -d /var/mail/vhosts -c "virtual mail user"
