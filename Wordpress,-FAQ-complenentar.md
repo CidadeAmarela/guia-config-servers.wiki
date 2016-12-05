@@ -9,6 +9,7 @@ Para contornar o problema usar receita final completa de [codex.wordpress.org/Ch
 * `wp option update siteurl 'http://example.com'` 
 * `wp search-replace 'example.dev' 'example.com' --skip-columns=guid`
 
-
+## Como configurar email do site?
+Ver [Email-IMAP-da-CidadeAmarela-no-Gmail](https://github.com/CidadeAmarela/guia-config-servers/wiki/Email-IMAP-da-CidadeAmarela-no-Gmail).
 
 
