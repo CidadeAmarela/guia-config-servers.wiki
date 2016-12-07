@@ -1,5 +1,12 @@
 Passo-a-passo:
 
+## PASSO ZERO com o suporte CidadeAmarela ##
+Dados técnicos para o suporte lembrar:
+
+ 1. Cadastro do dominio na DigitalOcean com confirmação do DNS ... 
+ 2. LETs faz confirmar http e https do dominio 
+ 3. Adicionar dominio e contas (alias ou nao) no Postfixadmin
+
 ## Passo 1 - na interface Web do Gmail ##
 Abrir na Web o Gmail com  um endereço de e-mail que você possui. Abra o Gmail no computador.
 No canto superior direito, clique em Configurações Configurações.
