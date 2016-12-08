@@ -7,6 +7,11 @@ Dados técnicos para o suporte lembrar:
  2. LETs faz confirmar http e https do dominio 
  3. Adicionar dominio e contas (alias ou nao) no Postfixadmin
 
+### Decisão do usuário
+1. Redirecionamento para GMail
+2. IMAP no agente de email (Thunderbird, Outlook, etc.)
+3. IMAP no GMail
+
 ## Passo 1 - na interface Web do Gmail ##
 Abrir na Web o Gmail com  um endereço de e-mail que você possui. Abra o Gmail no computador.
 No canto superior direito, clique em Configurações Configurações.
