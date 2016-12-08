@@ -26,7 +26,7 @@ Digite seu nome e o endereço com o qual pretende enviar mensagens.
 Clique em Próxima etapa.
 
 * antes Habilitar IMAP
-* servidor SMTP (yellowtown.org NAO "smtp.yellow") 
+* servidor SMTP (`dominio` NAO "smtp.yellow") 
 *  nome de usuário completo: fulano@dominio 
 *  senha IMAP.
 * conexão SSL
