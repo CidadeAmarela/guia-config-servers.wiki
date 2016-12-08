@@ -8,7 +8,10 @@ Dados técnicos para o suporte lembrar:
  3. Adicionar dominio e contas (alias ou nao) no Postfixadmin
 
 ### Decisão do usuário
-1. Redirecionamento para GMail
+1. Redirecionamento para GMail (alias externo)
+
+   1.1.  Simular dono do email
+
 2. IMAP no agente de email (Thunderbird, Outlook, etc.)
 3. IMAP no GMail
 
