@@ -45,3 +45,23 @@ Na mensagem, clique na linha "De".
 (Se você não vir o campo "De", clique no espaço ao lado do e-mail do destinatário.)
 
 Selecione o endereço de envio.
+
+# No Firebird ou Outlook 
+
+Lembrar que
+
+* IMAP: é o protolo preferido, mesmo existindo a possibilidade de POP3, use IMAP.
+
+* SMTP: apesar de ser "transfer protocol", nestas aplicações é utilizado apenas como protocolo de saída (para o envio das mensagens).
+
+* SSL/TSL: são opções da camada de segurança, e fizemos opção por SSL, o que significa que o domínio já está rodando com HTTPS, como prova de que a camada foi instalada no dominio.  Nos protocolos IMAP e SMTP a camada de segunrança é SSL com porta 465.
+
+Links para tuturais que podem talvez ajudar:
+
+* Firebird v??: ??
+
+* Outlook 2016 no Windows: [tutorial Tecmundo](https://www.tecmundo.com.br/office-2016/88091-configurando-conta-email-outlook-2016.htm), [tutorial One](https://www.one.com/pt/suporte/guias/configuracao-do-microsoft-outolook-2016)... 
+* Outlook 2015 Windows: [tecmundo](http://www.techtudo.com.br/dicas-e-tutoriais/noticia/2015/01/como-adicionar-uma-conta-no-outlook.html), ...
+* Outlook antigo: ... [outlook 2007](https://www.tecmundo.com.br/office/2121-outlook-use-o-protocolo-imap-para-receber-e-mail-do-gmail-no-cliente-da-microsoft.htm).
+
+* Outlook 2016 no Mac: [direto do support.office.com](https://support.office.com/pt-br/article/Configura%C3%A7%C3%B5es-b%C3%A1sicas-de-conta-IMAP-no-Outlook-2016-para-Mac-cde6ae75-2f3e-4ed4-a97c-b86e8e8e22f2)
