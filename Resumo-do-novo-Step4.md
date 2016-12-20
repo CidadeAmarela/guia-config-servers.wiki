@@ -10,7 +10,7 @@ Instrucoes deste [digitalocean.com/tutorials/how-to](https://www.digitalocean.co
 apt-get install python-letsencrypt-apache
 
 # faz um certificado só para todos: 
-letsencrypt --apache -d yellowtown.org -d www.yellowtown.org -d wiki.yellowtown.org -d atarica.com.br -d www.atarica.com.br -d fabrincantes.com -d www.fabrincantes.com -d redemocracia.com.br -d www.redemocracia.com.br -d redemocratizando.com.br -d www.redemocratizando.com.br -d wiki-do-mei.org -d www.wiki-do-mei.org -d zenzemar.com.br -d www.zenzemar.com.br
+letsencrypt --apache -d yellowtown.org -d www.yellowtown.org -d wpteste.yellowtown.org -d pellegrini.yellowtown.org -d wiki.yellowtown.org -d zenzemar.com.br -d www.zenzemar.com.br -d wiki-do-mei.org -d www.wiki-do-mei.org -d senocosseno.com.br -d www.senocosseno.com.br -d senoecosseno.com.br -d www.senoecosseno.com.br -d atarica.com.br -d www.atarica.com.br -d fabrincantes.com -d www.fabrincantes.com -d redemocracia.com.br -d www.redemocracia.com.br -d redemocratizando.com.br -d www.redemocratizando.com.br
 ```
 Depois de ter feito o primeiro, se aparecerem novos domínios ou subdomínios, acrescentar  `--expand`
 
