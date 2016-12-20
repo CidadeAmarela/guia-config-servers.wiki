@@ -46,7 +46,7 @@ Na mensagem, clique na linha "De".
 
 Selecione o endereço de envio.
 
-# No Firebird ou Outlook 
+# No Thunderbird ou Outlook 
 
 Lembrar que
 
@@ -58,7 +58,7 @@ Lembrar que
 
 Links para tuturais que podem talvez ajudar:
 
-* Firebird v??: ??
+* Thunderbird v??: ??
 
 * Outlook 2016 no Windows: [tutorial Tecmundo](https://www.tecmundo.com.br/office-2016/88091-configurando-conta-email-outlook-2016.htm), [tutorial One](https://www.one.com/pt/suporte/guias/configuracao-do-microsoft-outolook-2016)... 
 * Outlook 2015 Windows: [tecmundo](http://www.techtudo.com.br/dicas-e-tutoriais/noticia/2015/01/como-adicionar-uma-conta-no-outlook.html), ...
