@@ -58,7 +58,7 @@ Lembrar que
 
 Links para tuturais que podem talvez ajudar:
 
-* Thunderbird v??:
+* Thunderbird v45.5.1:
 * preferences
 * account settings
 * account acitons
