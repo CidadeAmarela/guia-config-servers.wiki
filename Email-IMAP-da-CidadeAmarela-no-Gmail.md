@@ -67,7 +67,7 @@ Links para tuturais que podem talvez ajudar:
 * senha:
 * IMPA(remote folders)
 * done
-* confirm security exception (porta: 143 e porta: 587)
+* confirm security exception (porta: 143 (servidor IMAP) e porta: 587 (servidor SMTP))
 * ok
 
 * Outlook 2016 no Windows: [tutorial Tecmundo](https://www.tecmundo.com.br/office-2016/88091-configurando-conta-email-outlook-2016.htm), [tutorial One](https://www.one.com/pt/suporte/guias/configuracao-do-microsoft-outolook-2016)... 
