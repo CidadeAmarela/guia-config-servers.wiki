@@ -12,6 +12,11 @@ apt-get install python-letsencrypt-apache
 # faz um certificado só para todos: 
 letsencrypt --apache -d yellowtown.org -d www.yellowtown.org -d wpteste.yellowtown.org -d pellegrini.yellowtown.org -d wiki.yellowtown.org -d zenzemar.com.br -d www.zenzemar.com.br -d wiki-do-mei.org -d www.wiki-do-mei.org -d senocosseno.com.br -d www.senocosseno.com.br -d senoecosseno.com.br -d www.senoecosseno.com.br -d atarica.com.br -d www.atarica.com.br -d fabrincantes.com -d www.fabrincantes.com -d redemocracia.com.br -d www.redemocracia.com.br -d redemocratizando.com.br -d www.redemocratizando.com.br
 ```
+
+Atenção é mais longo,e precisa ir com tudo no expand,
+```sh
+letsencrypt --apache -d yellowtown.org -d atarica.com.br  -d avalcar.com.br  -d consercar.com.br  -d consultabil.net.br  -d fabrincantes.com  -d nossoestudio.srv.br  -d ofercar.com.br  -d redemocracia.com.br  -d redemocratizando.com.br  -d senocosseno.com.br  -d senocosseno.net.br  -d senoecosseno.com.br  -d senoecosseno.net.br  -d wiki-do-mei.org  -d zenzemar.com.br  -d www.atarica.com.br  -d www.avalcar.com.br  -d www.consercar.com.br  -d www.consultabil.net.br  -d www.fabrincantes.com  -d www.nossoestudio.srv.br  -d www.ofercar.com.br  -d www.redemocracia.com.br  -d www.redemocratizando.com.br  -d www.senocosseno.com.br  -d www.senocosseno.net.br  -d www.senoecosseno.com.br  -d www.senoecosseno.net.br  -d www.wiki-do-mei.org  -d www.yellowtown.org  -d www.zenzemar.com.br
+```
 Depois de ter feito o primeiro, se aparecerem novos domínios ou subdomínios, acrescentar  `--expand`
 
 Em seguida testar os sites no HTTPS, e por fim certificar uma amostra deles com [ssllabs.com/ssltest](https://www.ssllabs.com/ssltest), por exemplo [ssltest com yellowtown.org](https://www.ssllabs.com/ssltest/analyze.html?d=yellowtown.org).
