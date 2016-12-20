@@ -58,7 +58,7 @@ Lembrar que
 
 Links para tuturais que podem talvez ajudar:
 
-* Thunderbird v45.5.1:
+* Thunderbird v45.5.1: [tutorial Mozilla] (https://support.mozilla.org/pt-BR/kb/configuracao-manual-da-conta)
 * preferences
 * account settings
 * account acitons
