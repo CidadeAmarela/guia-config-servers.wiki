@@ -59,14 +59,14 @@ Lembrar que
 Links para tuturais que podem talvez ajudar:
 
 * Thunderbird v??:
-preferences
-account settings
-account acitons
-add mail account
-email address: 
-senha:
-IMPA(remote folders)
-confirm security exception
+* preferences
+* account settings
+* account acitons
+* add mail account
+* email address: 
+* senha:
+* IMPA(remote folders)
+* confirm security exception
 
 * Outlook 2016 no Windows: [tutorial Tecmundo](https://www.tecmundo.com.br/office-2016/88091-configurando-conta-email-outlook-2016.htm), [tutorial One](https://www.one.com/pt/suporte/guias/configuracao-do-microsoft-outolook-2016)... 
 * Outlook 2015 Windows: [tecmundo](http://www.techtudo.com.br/dicas-e-tutoriais/noticia/2015/01/como-adicionar-uma-conta-no-outlook.html), ...
