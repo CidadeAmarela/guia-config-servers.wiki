@@ -1,3 +1,7 @@
+Certificados em ordem, mesmo que navegador diga o contrário (redireciona para IP), ver todos sob yellow: https://www.ssllabs.com/ssltest/analyze.html?d=yellowtown.org
+
+---
+
 Importante entender a [história do projeto letsencrypt](https://community.letsencrypt.org/t/we-really-need-to-use-letsencrypt-command-better-certbot/24474):
 
 * Quando nasceu o projeto, desenvolveu-se o comando `letsencrypt` 
