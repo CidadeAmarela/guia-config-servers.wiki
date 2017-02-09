@@ -1,4 +1,4 @@
-Comando simples para criar pendrive de 2Gb: `sudo -H mkusb ubuntu-16.04-desktop-i386.iso` ou acrescentando opção `p` no final para persistente.
+Comando simples para criar pendrive de 2Gb: `sudo -H mkusb ubuntu-16.04-desktop-i386.iso` ou acrescentando opção `p` no final para persistente.  Para conferir o iso, https://www.ubuntu.com/download/how-to-verify
 
 ---
 
