@@ -6,6 +6,10 @@ sudo chmod -R g+rwX /var/www
 ```
 but ... no permission.. . ver http://askubuntu.com/a/209486/439867
 
+## Removendo Mediawiki Spam ##
+Ver https://www.mediawiki.org/wiki/Manual:CleanupSpam.php
+e demais opções indicadas no dump.
+
 ## Backup de dump-Mediawiki ##
 O dump-Mediawiki é a copia exata (FTP) da pasta Mediawiki e o *dump* do banco de dados (tipicamente `mysqldump`). Expressando como `scp` remoto temos,
 
