@@ -6,7 +6,23 @@ sudo chmod -R g+rwX /var/www
 ```
 but ... no permission.. . ver http://askubuntu.com/a/209486/439867
 
-## Backup Mediawiki ##
+## Backup de dump-Mediawiki ##
+O dump-Mediawiki é a copia exata (FTP) da pasta Mediawiki e o *dump* do banco de dados (tipicamente `mysqldump`). Expressando como `scp` remoto temos,
+
+```sh
+...
+scp ...
+mysqldump -u xpto -p -h mysql08.xpto.hostXPTOsites.ws xpto \
+    | gzip > ~/bkMediawikis2016/XPTO-mysql08.bk2016.sql.gz
+# or (not secure) use --password='pwd' 
+```
+
+## Restauro de dump-Mediawiki ##
+... Caso haja necessidade de aproveitar filtros SQL para por exemplo obter usuários cadastrados por hacker em determinada data, esse é o momento...   
+
+
+## Backup XPack-Mediawiki ##
+O XPack-Mediawiki é um backup de apenas conteúdos  
 Usando [antiga receita](http://stackoverflow.com/questions/1002258/exporting-and-importing-images-in-mediawiki/8771896#8771896) com algumas adaptações... Tomando como exemplo o backup da Wiki-do-MEI.
 
 Passo a passo para **criar pasta *XPack* do backup**:
