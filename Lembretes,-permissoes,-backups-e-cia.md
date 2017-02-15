@@ -22,7 +22,8 @@ mysqldump -u xpto -p -h mysql08.xpto.hostXPTOsites.ws xpto \
 
 
 ## Backup XPack-Mediawiki ##
-O XPack-Mediawiki é um backup de apenas conteúdos  
+O XPack-Mediawiki é um backup de apenas conteúdos XML e imagens originais, é a melhor forma de "zerar" a Wikimedia para começar denovo, e para fins de **preservação de longo prazo**.
+
 Usando [antiga receita](http://stackoverflow.com/questions/1002258/exporting-and-importing-images-in-mediawiki/8771896#8771896) com algumas adaptações... Tomando como exemplo o backup da Wiki-do-MEI.
 
 Passo a passo para **criar pasta *XPack* do backup**:
