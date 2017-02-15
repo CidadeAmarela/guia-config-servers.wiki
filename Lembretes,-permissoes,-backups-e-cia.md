@@ -12,6 +12,29 @@ sudo find /var/www -type f -exec chmod 655 {} \; # mais livre que 644, para edit
 Ver https://www.mediawiki.org/wiki/Manual:CleanupSpam.php
 e demais opções indicadas no dump.
 
+```sql
+SELECT user_id, user_name, user_real_name, user_registration  
+from meiuser 
+where user_id > 5 and user_registration<'20160625001810' and user_registration>'20160130124544';
+
+CREATE TABLE delspam AS  -- cache the spammer IDs
+  SELECT user_id from meiuser 
+  where user_id>5 AND user_registration<'20160625001810' and user_registration>'20160130124544';
+
+select rev_id, rev_timestamp, rev_user, rev_user_text FROM meirevision where rev_user=0 AND rev_timestamp<'20160625001810' and rev_timestamp>'20160130124544';
+
+select distinct rev_user_text FROM meirevision where rev_user=0 AND rev_timestamp<'20160625001810' and rev_timestamp>'20160130124544' order by 1;
+select distinct rev_user_text FROM meirevision where rev_user=0 AND (rev_timestamp>'20160625001810' or rev_timestamp<'20160130124544') order by 1;
+
+-- select * FROM meirevision where rev_user>5 AND rev_user in (select user_id from delspam) ;
+-- DELETING!
+DELETE FROM meirevision where rev_user>5 AND rev_user in (select user_id from delspam) AND rev_comment LIKE 'Criou%';
+DELETE FROM meirevision where rev_user>5 AND rev_user in (select user_id from delspam) AND rev_comment>'';
+DELETE FROM user WHERE user_id>5 AND user_id IN  (select user_id from delspam);
+```
+
+Ideal poder conferir reverso dos IPs, ex. `host 75.126.43.235`... Mas isso no log da Mediawiki, nao ajuda tanto ver um ano depois.
+
 ## Backup de dump-Mediawiki ##
 O dump-Mediawiki é a copia exata (FTP) da pasta Mediawiki e o *dump* do banco de dados (tipicamente `mysqldump`). Expressando como `scp` remoto temos,
 
