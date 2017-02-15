@@ -35,6 +35,11 @@ DELETE FROM user WHERE user_id>5 AND user_id IN  (select user_id from delspam);
 
 Ideal poder conferir reverso dos IPs, ex. `host 75.126.43.235`... Mas isso no log da Mediawiki, nao ajuda tanto ver um ano depois.
 
+```sh
+php maintenance/rebuildall.php  # ! important
+php maintenance/purgeOldText.php
+```
+
 ## Backup de dump-Mediawiki ##
 O dump-Mediawiki é a copia exata (FTP) da pasta Mediawiki e o *dump* do banco de dados (tipicamente `mysqldump`). Expressando como `scp` remoto temos,
 
