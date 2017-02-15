@@ -3,8 +3,10 @@ no `/var/www/html` ver http://askubuntu.com/a/51337/439867
 sudo adduser <username> www-data
 sudo chown -R www-data:www-data /var/www
 sudo chmod -R g+rwX /var/www
+
+sudo find /var/www -type d -exec chmod 775 {} \; # permissao para criar pastas, senao 755
+sudo find /var/www -type f -exec chmod 655 {} \; # mais livre que 644, para editar manutencao
 ```
-but ... no permission.. . ver http://askubuntu.com/a/209486/439867
 
 ## Removendo Mediawiki Spam ##
 Ver https://www.mediawiki.org/wiki/Manual:CleanupSpam.php
@@ -34,6 +36,18 @@ Passo-a-passo:
 4. testar em localhost
 5. fazer a manutenção desejada no MySQL ou com ferramentas da API
 6. exportar para XPack-Mediawiki, garantindo preservação e interoperabilidade do backup.
+
+```sh
+cd /var/www/  # supondo permissao 775 no html...
+tar -xvzf ~/bkMediawikis2016/Wiki-do-MEI.tar.gz  -C html  # cria pasta Wiki-do-MEI
+nano html/Wiki-do-MEI/
+# edit $wgServer = "http://localhost";
+# edit $wgDBserver = "localhost";
+# edit $wgDBname to created database
+# edit $wgDBuser to root or created user
+# edit $wgDBpassword 
+# ^x and save
+```
 
 ## Backup XPack-Mediawiki ##
 O XPack-Mediawiki é um backup de apenas conteúdos XML e imagens originais, é a melhor forma de "zerar" a Wikimedia para começar denovo, e para fins de **preservação de longo prazo**.
