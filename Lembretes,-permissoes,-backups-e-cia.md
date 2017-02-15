@@ -20,7 +20,16 @@ mysqldump -u xpto -p -h mysql08.xpto.hostXPTOsites.ws xpto \
 ## Restauro de dump-Mediawiki ##
 ... Caso haja necessidade de aproveitar filtros SQL , esse é o momento...   
 
-Exemplo: após [ataque de spam-bot](https://www.mediawiki.org/wiki/User:Neoshinji#Prevent_spam_bots_from_registering), obter usuários cadastrados por hacker em determinada data, bem como páginas criadas por eles.
+Exemplo: após [ataque de spam-bot](https://www.mediawiki.org/wiki/User:Neoshinji#Prevent_spam_bots_from_registering), obter usuários cadastrados por hacker em determinada data, bem como páginas criadas por eles. [Deletar usários](http://www.inmotionhosting.com/support/edu/mediawiki/getting-started-mediawiki/mediawiki-manage-user-accounts) é mais facil no MySQL.
+
+Passo-a-passo:
+
+1. preparar o ambiente com versões compativeis de PHP e MySQL
+2. criar base e carregar o mysql com o dump SQL 
+3. exportar o zip da pasta original para o Apache (ex. '/var/www/html/oldWiki`) e preparar as permissões para isso 
+4. testar em localhost
+5. fazer a manutenção desejada no MySQL ou com ferramentas da API
+6. exportar para XPack-Mediawiki, garantindo preservação e interoperabilidade do backup.
 
 ## Backup XPack-Mediawiki ##
 O XPack-Mediawiki é um backup de apenas conteúdos XML e imagens originais, é a melhor forma de "zerar" a Wikimedia para começar denovo, e para fins de **preservação de longo prazo**.
