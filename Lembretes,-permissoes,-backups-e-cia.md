@@ -18,8 +18,9 @@ mysqldump -u xpto -p -h mysql08.xpto.hostXPTOsites.ws xpto \
 ```
 
 ## Restauro de dump-Mediawiki ##
-... Caso haja necessidade de aproveitar filtros SQL para por exemplo obter usuários cadastrados por hacker em determinada data, esse é o momento...   
+... Caso haja necessidade de aproveitar filtros SQL , esse é o momento...   
 
+Exemplo: após [ataque de spam-bot](https://www.mediawiki.org/wiki/User:Neoshinji#Prevent_spam_bots_from_registering), obter usuários cadastrados por hacker em determinada data, bem como páginas criadas por eles.
 
 ## Backup XPack-Mediawiki ##
 O XPack-Mediawiki é um backup de apenas conteúdos XML e imagens originais, é a melhor forma de "zerar" a Wikimedia para começar denovo, e para fins de **preservação de longo prazo**.
