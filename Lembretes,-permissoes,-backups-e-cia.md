@@ -1,5 +1,9 @@
 Restauro 
 
+Antes de qualquer procedimento, comparar LocalSettings.php novo e velho, 
+sobretudo `define` de constantes e declarações de `$wgExtraNamespaces`. Sem isso a importação é interrompida sem avisos, mesmo com debug ativo.
+
+
 ```sh
 ## lixo1
 php maintenance/importDump.php --no-updates \
