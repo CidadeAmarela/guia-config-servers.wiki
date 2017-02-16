@@ -1,3 +1,18 @@
+Restauro 
+
+```sh
+## lixo1
+php maintenance/importDump.php --no-updates \
+    --image-base-path ~/bkMediawikis2016/Wiki-do-MEI.Xpack/imageFull \
+    ~/bkMediawikis2016/Wiki-do-MEI.Xpack/dumpContent-withSPAM.xml
+
+## lixo2
+zcat ~/bkMediawikis2016/Wiki-do-MEI-mysql04.bk2016.sql.gz \
+     | mysql -u root  --password='xxxxx' -h localhost oldmei
+unzip  ~/bkMediawikis2016/wiki-do-mei-locaweb.zip -d html/wiki-do-mei
+```
+-----
+
 no `/var/www/html` ver http://askubuntu.com/a/51337/439867
 ```
 sudo adduser <username> www-data
