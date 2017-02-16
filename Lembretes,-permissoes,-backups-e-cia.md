@@ -99,3 +99,10 @@ Em seguida o novo ambiente de Mediawiki deve ser criado, configurado e testado a
 
 Passo a passo para **restaurar *XPack* numa nova Wiki**:
 
+## Lembrete, Wikifarm ##
+
+Entrar em contato com http://biowikifarm.net/meta/Biowikifarm
+pois aparentemente o projeto na Mediawiki foi abandonado em favor de soluções tipo Docker e [Vagrant](https://www.mediawiki.org/wiki/MediaWiki-Vagrant)...
+ver tb [Wiki_family](https://www.mediawiki.org/wiki/Manual:Wiki_family)
+
+A comunidade de experts tb pode responder perguntas sobre uso e instalação do VisualEditor e [questoes especificas](http://stackoverflow.com/q/42247339/287948). 
