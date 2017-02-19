@@ -11,8 +11,8 @@ Para gerenciar outros endpoints ou subdomínios...
 
 ```sh
 chown -R www-data:www-data /var/www
-find /var/www -type d -exec chmod 775 {} \; # permissao para criar pastas, senao 755
-find /var/www -type f -exec chmod 655 {} \; # mais livre que 644, para editar manutencao
+find /var/www -type d -exec chmod 775 {} \; # permissao para criar pastas
+find /var/www -type f -exec chmod 655 {} \; # mais livre que 644
 ```
 
 ## See also
