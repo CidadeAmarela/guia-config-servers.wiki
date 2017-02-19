@@ -3,8 +3,17 @@ Na instalação padrão do UBUNTU as páginas estáticas HTTP ficam na pasta `/u
 
 Comandos padrão funcionam com o comando `service nginx`, por exemplo `service nginx restart`.
  
+`sudo ln -s /etc/nginx/sites-available/lixo /etc/nginx/sites-enabled/lixo`
+
 Para gerenciar outros endpoints ou subdomínios... 
 
+...
+
+```sh
+chown -R www-data:www-data /var/www
+find /var/www -type d -exec chmod 775 {} \; # permissao para criar pastas, senao 755
+find /var/www -type f -exec chmod 655 {} \; # mais livre que 644, para editar manutencao
+```
 
 ## See also
 
@@ -18,4 +27,5 @@ Dummy tutorials:
 
 
 Examples:
+* Oficial /usr/share/doc/nginx-doc/examples/
 * [example of PHP site config](https://gist.github.com/ghalusa/94614f546d2ee1dc8a70)
