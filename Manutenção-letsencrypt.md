@@ -13,4 +13,20 @@ Hoje (2017) portanto, deve-se adotar o seguinte:
 * Avaliar o que usar, se  `letsencrypt-cli` ou `certbot`. Na dúvida ficar com `certbot`.
 
 
+------
+
+## Rodando
+
+O dado é publico, pode ser obtido de https://www.ssllabs.com/ssltest/analyze.html?d=yellowtown.org
+
+* Common names: yellowtown.org
+* Alternative names: atarica.com.br avalcar.com.br consercar.com.br consultabil.net.br fabrincantes.com nossoestudio.srv.br ofercar.com.br pellegrini.yellowtown.org redemocracia.com.br redemocratizando.com.br senocosseno.com.br senocosseno.net.br senoecosseno.com.br senoecosseno.net.br wiki-do-mei.org wiki.yellowtown.org wpteste.yellowtown.org www.atarica.com.br www.avalcar.com.br www.consercar.com.br www.consultabil.net.br www.fabrincantes.com www.nossoestudio.srv.br www.ofercar.com.br www.redemocracia.com.br www.senocosseno.com.br www.senocosseno.net.br www.senoecosseno.com.br www.senoecosseno.net.br www.wiki-do-mei.org www.yellowtown.org www.zenzemar.com.br yellowtown.org zenzemar.com.br
+* Key	RSA 2048 bits
+* Signature algorithm	SHA256withRSA
+* Issuer: Let's Encrypt Authority X3.  [AIA](http://cert.int-x3.letsencrypt.org/).
+
+Ultima consulta:
+* Valid from: Wed, 21 Dec 2016 04:26:00 UTC
+* Valid until: Tue, 21 Mar 2017 04:26:00 UTC (expires in 14 days, 23 hours)
+
 
