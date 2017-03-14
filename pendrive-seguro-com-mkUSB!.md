@@ -16,7 +16,7 @@ mkusb --version  # tudo ok? siga.
 
 wget -c http://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-8.7.1-amd64-standard.iso
 wget -c http://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/SHA512SUMS
-sha256sum -c SHA256SUMS 2>&1 | grep OK  # precisa mostrar "debian-live-8.7.1-amd64-standard.iso: OK" 
+sha256sum -c SHA256SUMS 2>&1 | grep -Ei 'OK|SUCESSO'  # precisa mostrar "debian-live-8.7.1-amd64-standard.iso: OK" 
 
 mkusb  # use "d" e no final aponte para seu iso
 
