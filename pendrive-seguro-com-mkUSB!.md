@@ -7,18 +7,41 @@ Comando simples para criar pendrive de 2Gb: `sudo -H mkusb ubuntu-16.04-desktop-
 As instruções foram transcritas de [ubuntu.com/community/mkusb/install para v14LTS ou mais](https://help.ubuntu.com/community/mkusb/install-to-ubuntu-14.04.1). Além do pacote `mkusb` precisa do `usb-pack-efi` para o modo persistente, e do `mkusb-nox` para "command line without graphics" (preferir graphic!).
 
 ```sh
+# at your client-machine (ex. desktop)
 # sudo add-apt-repository universe  # only for standard Ubuntu
 sudo add-apt-repository ppa:mkusb/ppa  # and press Enter
 sudo apt-get update
 sudo apt-get install mkusb mkusb-nox usb-pack-efi
+
+# after wget iso!
+
+mkusb  # use "d" 
+
 ```
 
+Comentário final:
+* But a live-only or persistent live system can be damaged by such general updates & upgrades. Instead it is recommended to keep most program packages as they are... = Uma fez feitas as instalações, não atualizar mais. O melhor é reinstalar tudo denovo o dia que realmente precisar.
+* Para trabalhos básicos basta o live, "Most of the time it is enough with a live only USB pendrive and only a waste of effort to create a persistent live system".
 
-#OLD
+## Lembretes e "o que fazer"
+
+Foram tomadas decisões acima, mas permanecem dúvidas, a comunidade precisa esclarecer com mais clareza.
+
+* a distribuição que interessa é dita "STABLE" mas quando chego na listagem de imagem ISO não tem nada escrito "stable"... 
+
+* o pacote ISO que desejo é um simples "Debian for USB", que vai rodar no USB, o mais simples e padrão possível... Qual o nome dele?? [Tem dezenas ali!](http://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/)
+
+* as páginas mais confiáveis são aquelas escritas em inglês, mas agora o portal Debian só me manda para as páginas em português... 
 
 
+# OLD
 
-... em construção ... Projeto **HalfTails**
+... em construção ... Projeto **HalfTails**.. See also repo and reliable Debian Stable distributions of "live ISO",
+
+* https://bits.debian.org/tag/tails.html
+* https://www.debian.org/blends/hamradio/about
+* ... 
+
 
 ----
 
