@@ -13,3 +13,7 @@ Para reforçar a segurança do SSH é necessário criar uma chave. A forma mais 
 
  5. `$ sudo service sshd restart`
 
+-----
+## BUGS e slucoes
+
+* Permission denied (publickey) no passo-3  .. 
