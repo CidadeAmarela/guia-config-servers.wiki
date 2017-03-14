@@ -7,15 +7,18 @@ Comando simples para criar pendrive de 2Gb: `sudo -H mkusb ubuntu-16.04-desktop-
 As instruções foram transcritas de [ubuntu.com/community/mkusb/install para v14LTS ou mais](https://help.ubuntu.com/community/mkusb/install-to-ubuntu-14.04.1). Além do pacote `mkusb` precisa do `usb-pack-efi` para o modo persistente, e do `mkusb-nox` para "command line without graphics" (preferir graphic!).
 
 ```sh
-# at your client-machine (ex. desktop)
-# sudo add-apt-repository universe  # only for standard Ubuntu
-sudo add-apt-repository ppa:mkusb/ppa  # and press Enter
-sudo apt-get update
-sudo apt-get install mkusb mkusb-nox usb-pack-efi
+# na sua máquina (ex. desktop)
+# sudo add-apt-repository universe  # somente para "standard Ubuntu" (em geral já está la)
+sudo add-apt-repository ppa:mkusb/ppa  # e tecle Enter
+sudo apt-get update # aguarde antes do proximo comando
+sudo apt-get install mkusb mkusb-nox usb-pack-efi  # aguarde ... 
+mkusb --version  # tudo ok? siga.
 
-# after wget iso!
+wget -c http://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/debian-live-8.7.1-amd64-standard.iso
+wget -c http://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/SHA512SUMS
+sha256sum -c SHA256SUMS 2>&1 | grep OK  # precisa mostrar "debian-live-8.7.1-amd64-standard.iso: OK" 
 
-mkusb  # use "d" 
+mkusb  # use "d" e no final aponte para seu iso
 
 ```
 
@@ -29,7 +32,7 @@ Foram tomadas decisões acima, mas permanecem dúvidas, a comunidade precisa esc
 
 * a distribuição que interessa é dita "STABLE" mas quando chego na listagem de imagem ISO não tem nada escrito "stable"... 
 
-* o pacote ISO que desejo é um simples "Debian for USB", que vai rodar no USB, o mais simples e padrão possível... Qual o nome dele?? [Tem dezenas ali!](http://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/)
+* o pacote ISO que desejo é um simples "Debian for USB", que vai rodar no USB, o mais simples e padrão possível... Qual o nome dele?? [Tem dezenas ali!](http://cdimage.debian.org/debian-cd/current-live/amd64/iso-hybrid/) E quanto à citada "hamradio" de por ex. `debian-live-8.5.0-amd64-hamradio.iso`?
 
 * as páginas mais confiáveis são aquelas escritas em inglês, mas agora o portal Debian só me manda para as páginas em português... 
 
