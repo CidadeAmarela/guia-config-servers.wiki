@@ -16,4 +16,12 @@ Para reforçar a segurança do SSH é necessário criar uma chave. A forma mais 
 -----
 ## BUGS e slucoes
 
-* Permission denied (publickey) no passo-3  .. 
+ 1. Permission denied (publickey) no passo-3  .. 
+ 2. ..
+
+A solução para o bug1 foi `sudo nano /etc/ssh/sshd_config`  e alterar as linhas 
+```
+PermitRootLogin yes
+PasswordAuthentication yes
+```
+
