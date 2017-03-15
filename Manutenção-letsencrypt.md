@@ -14,6 +14,20 @@ sudo apt install certbot
 certbot --version
 # certbot 0.11.1
 ```
+BUGS?
+
+```
+certbot --apache
+The following error was encountered:
+[Errno 13] Permission denied: '/var/log/letsencrypt/letsencrypt.log'
+If running as non-root, set --config-dir, --work-dir, and --logs-dir to writeable paths.
+peter@yellowtown:~$ sudo certbot --apache
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+The requested apache plugin does not appear to be installed
+```
+
+
+
 ---
 
 Importante entender a [história do projeto letsencrypt](https://community.letsencrypt.org/t/we-really-need-to-use-letsencrypt-command-better-certbot/24474):
