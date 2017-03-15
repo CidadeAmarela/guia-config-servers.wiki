@@ -24,6 +24,26 @@ If running as non-root, set --config-dir, --work-dir, and --logs-dir to writeabl
 peter@yellowtown:~$ sudo certbot --apache
 Saving debug log to /var/log/letsencrypt/letsencrypt.log
 The requested apache plugin does not appear to be installed
+
+
+sudo certbot renew --dry-run
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+
+-------------------------------------------------------------------------------
+Processing /etc/letsencrypt/renewal/yellowtown.org.conf
+-------------------------------------------------------------------------------
+Renewal configuration file /etc/letsencrypt/renewal/yellowtown.org.conf produced an unexpected error: 'Namespace' object has no attribute 'apache_enmod'. Skipping.
+** DRY RUN: simulating 'certbot renew' close to cert expiry
+**          (The test certificates below have not been saved.)
+
+No renewals were attempted.
+
+Additionally, the following renewal configuration files were invalid: 
+  /etc/letsencrypt/renewal/yellowtown.org.conf (parsefail)
+** DRY RUN: simulating 'certbot renew' close to cert expiry
+**          (The test certificates above have not been saved.)
+0 renew failure(s), 1 parse failure(s)
+
 ```
 
 
