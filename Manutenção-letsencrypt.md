@@ -2,6 +2,10 @@ Certificados em ordem, mesmo que navegador diga o contrário (redireciona para I
 
 IMPORTANTE: segundo [community.letsencrypt.org/we-really-need-to-use-letsencrypt-command](https://community.letsencrypt.org/t/we-really-need-to-use-letsencrypt-command-better-certbot/24474/4?u=ppkrauss) o melhor é usar comando `certbot` (!!) e no caso de renovação o comando é `certbot renew`. Ver Stacl e cia.. `certbot --help renew` e exemplos.
 
+* Instalação com PPA: https://launchpad.net/~certbot/+archive/ubuntu/certbot
+* Renew contínui: https://certbot.eff.org/#debianjessie-apache
+
+
 ---
 
 Importante entender a [história do projeto letsencrypt](https://community.letsencrypt.org/t/we-really-need-to-use-letsencrypt-command-better-certbot/24474):
