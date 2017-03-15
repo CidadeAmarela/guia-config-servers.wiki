@@ -4,7 +4,7 @@ IMPORTANTE: segundo [community.letsencrypt.org/we-really-need-to-use-letsencrypt
 
 * Instalação com PPA: https://launchpad.net/~certbot/+archive/ubuntu/certbot
 * Renew contínui: https://certbot.eff.org/#debianjessie-apache
-
+* ... teste com https://www.ssllabs.com/ssltest/analyze.html?d=yellowtown.org  ver "DNS CAA"
 
 ---
 
