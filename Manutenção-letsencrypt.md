@@ -6,6 +6,10 @@ IMPORTANTE: segundo [community.letsencrypt.org/we-really-need-to-use-letsencrypt
 * Renew contínui: https://certbot.eff.org/#debianjessie-apache
 * ... teste com https://www.ssllabs.com/ssltest/analyze.html?d=yellowtown.org  ver "DNS CAA"
 
+sudo add-apt-repository ppa:certbot/certbot
+sudo apt-get update
+sudo apt install certbot
+
 ---
 
 Importante entender a [história do projeto letsencrypt](https://community.letsencrypt.org/t/we-really-need-to-use-letsencrypt-command-better-certbot/24474):
