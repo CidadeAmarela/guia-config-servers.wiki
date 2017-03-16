@@ -77,4 +77,30 @@ Ultima consulta:
 * Valid from: Wed, 21 Dec 2016 04:26:00 UTC
 * Valid until: Tue, 21 Mar 2017 04:26:00 UTC (expires in 14 days, 23 hours)
 
+------
 
+
+```
+Please choose whether HTTPS access is required or optional.
+-------------------------------------------------------------------------------
+1: Easy - Allow both HTTP and HTTPS access to these sites
+2: Secure - Make all requests redirect to secure HTTPS access
+-------------------------------------------------------------------------------
+Select the appropriate number [1-2] then [enter] (press 'c' to cancel): 2
+Enhancement redirect was already set.
+Enhancement redirect was already set.
+
+
+https://certbot.eff.org/
+
+
+sudo certbot --cert-name yellowtown.org -d yellowtown.org  -d atarica.com.br  -d avalcar.com.br  -d consercar.com.br  -d consultabil.net.br  -d nossoestudio.srv.br  -d ofercar.com.br  -d pellegrini.yellowtown.org  -d redemocracia.com.br  -d redemocratizando.com.br  -d senocosseno.com.br  -d senocosseno.net.br  -d senoecosseno.com.br  -d senoecosseno.net.br  -d wiki-do-mei.org  -d wiki.yellowtown.org  -d wpteste.yellowtown.org  -d www.atarica.com.br  -d www.avalcar.com.br  -d www.consercar.com.br  -d www.consultabil.net.br  -d www.nossoestudio.srv.br  -d www.ofercar.com.br  -d www.redemocracia.com.br  -d www.senocosseno.com.br  -d www.senocosseno.net.br  -d www.senoecosseno.com.br  -d www.senoecosseno.net.br  -d www.wiki-do-mei.org  -d www.yellowtown.org  -d www.zenzemar.com.br  -d zenzemar.com.br
+
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Starting new HTTPS connection (1): acme-v01.api.letsencrypt.org
+
+-------------------------------------------------------------------------------
+Confirm that you intend to update certificate yellowtown.org to include domains
+
+
+```
