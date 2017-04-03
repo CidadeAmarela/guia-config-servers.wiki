@@ -1,4 +1,9 @@
-Restauro 
+Lembretes:
+* https://github.com/eric-brechemier/zero-passwords-server (conferir se há algo mais simples, senao trazar um fork para cá).
+* ...
+
+----
+##Restauro 
 
 Antes de qualquer procedimento, comparar LocalSettings.php novo e velho, 
 sobretudo `define` de constantes e declarações de `$wgExtraNamespaces`. Sem isso a importação é interrompida sem avisos, mesmo com debug ativo.
