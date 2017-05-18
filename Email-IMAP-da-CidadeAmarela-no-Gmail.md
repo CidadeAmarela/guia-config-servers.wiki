@@ -36,9 +36,7 @@ Clique em Adicionar conta.
 
 
 ## Passo 2 - Confirmar o endereço ##
-Faça login na conta que você adicionou.
-Abra a mensagem de confirmação que você recebeu do Gmail.
-Clique no link.
+Faça login na conta que você adicionou. Abra a mensagem de confirmação que você recebeu do Gmail. Preencher o formulário anterior com o código, por fim clique no link.
 
 ## Passo 3 -  Alterar o endereço "De" ##
 Na mensagem, clique na linha "De".
