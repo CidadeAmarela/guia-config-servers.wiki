@@ -25,3 +25,14 @@ WITH OWNER = postgres
 No MySQL, opcionalmente quando justificado, usar [`COLLATE utf8_general_ci`](http://collation-charts.org/mysql60/mysql604.utf8_general_ci.ipa.html) (não corresponde e joga todos os acentos pro final), ver [discussão](http://pt.stackoverflow.com/a/72142/4186). 
 
 ... Dicionários `pt-BR`...
+
+## Uso de configuração default
+
+Para evitar problemas nos testes e instalações básicas, manter a convenção do usuário `postgres` com senha `postgres`. Para que essa convenção funcione nas conexões básicas, como `psql -U postgres -W` digitando-se a senha, ou usando xxxx, é preciso:
+
+1. [Garantir que o usuário e base *postgres*  existam](http://stackoverflow.com/a/10861320). 
+
+2. Garantir que o servidor esteja [configurado para autentir por MD5](http://stackoverflow.com/a/18664239)<br/>`sudo nano /etc/postgresql/9.X/main/pg_hba.conf`  mudando "local all postgres peer" para "local all postgres md5".
+
+Procedimento usual no linux, conferir se existe usuário *postgres* com senha *postgres*. Procedimento usual no *psql* da base *template1*, `ALTER USER postgres WITH PASSWORD 'postgres'`.
+
