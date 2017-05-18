@@ -28,11 +28,10 @@ No MySQL, opcionalmente quando justificado, usar [`COLLATE utf8_general_ci`](htt
 
 ## Uso de configuração default
 
-Para evitar problemas nos testes e instalações básicas, manter a convenção do usuário `postgres` com senha `postgres`. Para que essa convenção funcione nas conexões básicas, como `psql -U postgres -W` digitando-se a senha, ou usando xxxx, é preciso:
+Para evitar problemas nos testes e instalações básicas, manter a convenção do usuário `postgres` com senha `postgres`. Para que essa convenção funcione nas conexões básicas, como `psql -U postgres -W` digitando-se a senha, ou usando `PGPASSWORD=postgres psql -U postgres`, é preciso:
 
-1. [Garantir que o usuário e base *postgres*  existam](http://stackoverflow.com/a/10861320). 
+1. [Garantir que o usuário e base *postgres*  existam](http://stackoverflow.com/a/10861320). <br/>Procedimento usual no linux, conferir com `su - postgres` se existe usuário *postgres* com senha *postgres*. Procedimento usual no *psql* da base *template1*, `ALTER USER postgres WITH PASSWORD 'postgres'`.
 
 2. Garantir que o servidor esteja [configurado para autentir por MD5](http://stackoverflow.com/a/18664239)<br/>`sudo nano /etc/postgresql/9.X/main/pg_hba.conf`  mudando "local all postgres peer" para "local all postgres md5".
 
-Procedimento usual no linux, conferir se existe usuário *postgres* com senha *postgres*. Procedimento usual no *psql* da base *template1*, `ALTER USER postgres WITH PASSWORD 'postgres'`.
 
