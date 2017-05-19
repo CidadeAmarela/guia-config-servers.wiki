@@ -1,4 +1,4 @@
-
+(PERIGO, NAO ESTAMOS MAIS USANDO letsencrypt, é certbot)
 
 Depois do step3, é oportuno criar e testar os certificados SSL.
 
