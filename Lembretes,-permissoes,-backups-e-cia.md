@@ -130,3 +130,11 @@ pois aparentemente o projeto na Mediawiki foi abandonado em favor de soluções 
 ver tb [Wiki_family](https://www.mediawiki.org/wiki/Manual:Wiki_family)
 
 A comunidade de experts tb pode responder perguntas sobre uso e instalação do VisualEditor e [questoes especificas](http://stackoverflow.com/q/42247339/287948). 
+
+## Lembrete JWT 
+Talvez mais eficiente e simples, para lidar com cabeçalhos HTTP, o uso direto da autenticação no web-server:
+
+* Apache2 https://github.com/AnthonyDeroche/mod_authnz_jwt
+* NGINX  http://nginx.org/en/docs/http/ngx_http_auth_jwt_module.html  https://www.nginx.com/solutions/api-gateway/
+
+Opções de solução em nuvem orientada a API Gateway: https://www.nginx.com/blog/expedia-uses-nginx-for-cloud-migration-at-scale/
