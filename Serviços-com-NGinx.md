@@ -34,3 +34,8 @@ Dummy tutorials:
 Examples:
 * Oficial /usr/share/doc/nginx-doc/examples/
 * [example of PHP site config](https://gist.github.com/ghalusa/94614f546d2ee1dc8a70)
+
+## Wordpress e Wordpress-MU sob Docker
+
+* https://hub.docker.com/_/wordpress/
+* https://goldsounds.com/archives/2015/04/16/docker-for-wordpress-multisite-development/
