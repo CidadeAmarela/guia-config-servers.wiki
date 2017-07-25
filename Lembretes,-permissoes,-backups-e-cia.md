@@ -138,3 +138,9 @@ Talvez mais eficiente e simples, para lidar com cabeçalhos HTTP, o uso direto d
 * NGINX  http://nginx.org/en/docs/http/ngx_http_auth_jwt_module.html  https://www.nginx.com/solutions/api-gateway/
 
 Opções de solução em nuvem orientada a API Gateway: https://www.nginx.com/blog/expedia-uses-nginx-for-cloud-migration-at-scale/
+
+## Lembrete zip
+
+Padrão ZIP que todo mundo consegue abrir em qualquer maquina:
+* `zip -r myfiles.zip mydir`
+* ... lembrar de ver zips no home/_usuario_ e trazer com `sftp`
