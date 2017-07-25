@@ -1,3 +1,7 @@
+*sudo certbot --cert-name yellowtown.org -d yellowtown.org  -d avalcar.com.br  -d consercar.com.br  -d consultabil.net.br  -d nossoestudio.srv.br  -d ofercar.com.br  -d pellegrini.yellowtown.org  -d redemocracia.com.br  -d redemocratizando.com.br  -d senocosseno.com.br  -d senocosseno.net.br  -d senoecosseno.com.br  -d senoecosseno.net.br  -d wiki-do-mei.org  -d wiki.yellowtown.org  -d wpteste.yellowtown.org  -d www.avalcar.com.br  -d www.consercar.com.br  -d www.consultabil.net.br  -d www.nossoestudio.srv.br  -d www.ofercar.com.br  -d www.redemocracia.com.br  -d www.senocosseno.com.br  -d www.senocosseno.net.br  -d www.senoecosseno.com.br  -d www.senoecosseno.net.br  -d www.wiki-do-mei.org  -d www.yellowtown.org  -d ingroup.consulting*
+
+-------------
+
 Certificados em ordem, mesmo que navegador diga o contrário (redireciona para IP), ver todos sob yellow: https://www.ssllabs.com/ssltest/analyze.html?d=yellowtown.org
 
 IMPORTANTE: segundo [community.letsencrypt.org/we-really-need-to-use-letsencrypt-command](https://community.letsencrypt.org/t/we-really-need-to-use-letsencrypt-command-better-certbot/24474/4?u=ppkrauss) o melhor é usar comando `certbot` (!!) e no caso de renovação o comando é `certbot renew`. Ver Stacl e cia.. `certbot --help renew` e exemplos.
