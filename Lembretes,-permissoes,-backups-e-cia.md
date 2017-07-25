@@ -144,3 +144,7 @@ Opções de solução em nuvem orientada a API Gateway: https://www.nginx.com/bl
 Padrão ZIP que todo mundo consegue abrir em qualquer maquina:
 * `zip -r myfiles.zip mydir`
 * ... lembrar de ver zips no home/_usuario_ e trazer com `sftp`
+
+## MySQL, recuperação direta da base física
+Sem dump.
+* https://stackoverflow.com/questions/484750/restoring-mysql-database-from-physical-files
