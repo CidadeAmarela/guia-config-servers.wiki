@@ -148,3 +148,8 @@ Padrão ZIP que todo mundo consegue abrir em qualquer maquina:
 ## MySQL, recuperação direta da base física
 Sem dump.
 * https://stackoverflow.com/questions/484750/restoring-mysql-database-from-physical-files
+
+## Dovecot
+O comando  `doveadm mailbox list -u fulano@zenzemar.com.br` mostra que tem INBOX
+Asim posso deletar a caixa explicitamente (senao nem deixa), `doveadm expunge -u fulano@zenzemar.com.br mailbox INBOX all`. Comprovadoa que deleta:  o zip do `/var/mail/vhosts/zenzemar.com.br` reduziu de 710816 para 22667.
+
