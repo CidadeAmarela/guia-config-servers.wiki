@@ -1,5 +1,6 @@
 Lembretes:
 * https://github.com/eric-brechemier/zero-passwords-server (conferir se há algo mais simples, senao trazar um fork para cá).
+* Confira sugestões (cuidado parte técnica só Debian puro não Ubuntu) https://www.inventati.org/who/policy
 * ...
 
 ----
