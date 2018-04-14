@@ -8,4 +8,4 @@
 *   `/dev`  (filesystem check) for suspicious file types
 *   (filesystem check) hidden files and directories
 
-Ver `/var/log/rkhunter.log`.
+Ver `/var/log/rkhunter.log` e outras dicas em [how-to-install-and-use](https://hostpresto.com/community/tutorials/how-to-install-and-use-rkhunter-on-ubuntu-14-04/).
