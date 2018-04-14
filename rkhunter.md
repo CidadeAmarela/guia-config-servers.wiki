@@ -8,3 +8,5 @@ Basta instalar com `sudo apt install rkhunter`. O comando `rkhunter --check`  po
 *   (filesystem check) hidden files and directories
 
 Ver `/var/log/rkhunter.log` e outras dicas em [how-to-install-and-use](https://hostpresto.com/community/tutorials/how-to-install-and-use-rkhunter-on-ubuntu-14-04/).
+
+Outros elementos de verificação: [ver dicas aqui](https://askubuntu.com/a/325941/439867)... Mas o ideal, se houver suspeita, é ter a capacidade de reformatar o servidor e começar do zero de forma mais segura, sem riscos durante a reinstalação.
