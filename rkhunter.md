@@ -1,6 +1,5 @@
 ## Conferir periodicamente com rkhunter
-
-`rkhunter --check`  pode apresentar alguns _warnings_ de "falso positivo", os mais comuns são relativos a:
+Basta instalar com `sudo apt install rkhunter`. O comando `rkhunter --check`  pode apresentar alguns _warnings_ de "falso positivo", os mais comuns são relativos a:
 
 * `/usr/bin/lwp-request` resolve-se conforme https://unix.stackexchange.com/a/397723/130402
 * "passwd file changes" resolve-se com inspeção sobre `more /etc/passwd` ([detalhes](https://askubuntu.com/a/593250/439867)) 
