@@ -8,3 +8,4 @@
 *   `/dev`  (filesystem check) for suspicious file types
 *   (filesystem check) hidden files and directories
 
+Ver `/var/log/rkhunter.log`.
