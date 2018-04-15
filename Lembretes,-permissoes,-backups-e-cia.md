@@ -1,4 +1,9 @@
 Lembretes:
+
+*  `php.ini` a ser editado é o indicado por  `php --info | grep php.ini`, que está também no locate. 
+
+* numa instalação de PHP com QR-code, precisa de **browscap**, confira `php --info | grep -i browscap` e atualize o ini conforme http://browscap.org  e wget `http://browscap.org/stream?q=Lite_PHP_BrowsCapINI -O lixo.ini'
+
 * https://github.com/eric-brechemier/zero-passwords-server (conferir se há algo mais simples, senao trazar um fork para cá).
 * Confira sugestões (cuidado parte técnica só Debian puro não Ubuntu) https://www.inventati.org/who/policy
 * ...
