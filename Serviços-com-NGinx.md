@@ -7,12 +7,11 @@ Comandos padrão funcionam com o comando `service nginx`, por exemplo `service n
 
 Para gerenciar outros endpoints ou subdomínios... 
 
-...
-
 ```sh
 chown -R www-data:www-data /var/www
-find /var/www -type d -exec chmod 775 {} \; # permissao para criar pastas
+find /var/www -type d -exec chmod 775 {} \; # ou 755 permissao para criar pastas
 find /var/www -type f -exec chmod 655 {} \; # mais livre que 644
+# se for 755 e 644 equivale a chmod -R a=r,u+w,a+X /foo
 ...
 rm /etc/nginx/sites-enabled/default 
 rm /var/log/nginx/error.log
