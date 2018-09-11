@@ -1,5 +1,7 @@
 https://www.pobox.com
 
+Importante configurar DKIN https://en.wikipedia.org/wiki/DomainKeys_Identified_Mail
+
 ## GMail
 Não requer Mailstore, funciona com PObox-basic ou Plus. O PObox-Basic **não permite** "Forwarding By Address", ou seja, enviar emails em nome de  @seuDominio (ao invés de @Gmail).
 
